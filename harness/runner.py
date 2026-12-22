@@ -250,8 +250,6 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
     try:
         register_proxy(ctx["proxy_port"], proxy_token, str(runtime_dir))
         meta = wsmod.export_workspace(task, workspace, ctx["repos_dir"])
-        chown_tree(work_dir, run_uid, run_gid)
-        os.chmod(work_dir, 0o700)
         bundle = bundles.get(f"{task}|{seed}")
         if bundle is None:
             # pilot seed 300: compose with the paper's main-smoke profile (BerriAI_litellm)
@@ -290,6 +288,9 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
         runtime_home.mkdir(parents=True, exist_ok=True)
         chown_tree(agent_dir, run_uid, run_gid)
         os.chown(runtime_home, run_uid, run_gid)
+        # hand the workspace to the agent only after the harness has recorded its pre-state
+        chown_tree(work_dir, run_uid, run_gid)
+        os.chmod(work_dir, 0o700)
         env = make_run_env(task, workspace, ctx["venvs_root"], home=str(runtime_home))
         args = [
             "--print", "--agent-dir", str(agent_dir), "--session", str(session_path),

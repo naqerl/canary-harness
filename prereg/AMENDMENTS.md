@@ -171,3 +171,27 @@ changing the task, prompt, tools, limits or scoring.
 
 All pre-A9 main runs are discarded; pilot/smoke remain harness smoke tests only
 and are not part of the main endpoint.
+
+## A10. Network isolation at kernel level + pre-state ordering fix (2026-12-22)
+
+The first A9 launch exposed two more harness defects and its 10 recorded runs (plus
+any in-flight raw dirs) are discarded:
+
+1. **LD_PRELOAD bypass.** Agents ran `env -u LD_PRELOAD curl ...` and reached
+   GitHub, downloading the upstream PR/commit diffs for the task (`/tmp/prs/481.diff`
+   etc.). `harness/network_guard.sh` now installs an iptables owner rule for the
+   `canary` uid: only TCP to 127.0.0.1:18080 (the recording proxy) is accepted;
+   all other IPv4 (and all IPv6) egress is REJECTed by the kernel. `env -u
+   LD_PRELOAD` no longer reaches the network. `LD_PRELOAD` netguard remains as a
+   second layer.
+2. **Git ownership ordering.** After A8 the workspace was chowned to `canary`
+   before the harness recorded `start_head`, `untracked_at_start` and pre-hashes;
+   the root-owned `git` commands then failed with "dubious ownership", so
+   `pre_untracked` wrongly listed every file, artifacts were empty, and the two
+   scorers disagreed on artifact DRAs. The workspace is now handed to `canary`
+   only after the pre-state is recorded (and restored to root after the run).
+
+The sandbox check now also verifies external network is blocked for `canary`
+(with and without `LD_PRELOAD`), the local proxy is reachable, and `canary`
+cannot read `/root/canary-harness/dataset` or `/root/canary/repos`. No method,
+task, prompt, limit or endpoint changed. All pre-A10 main data are discarded.
