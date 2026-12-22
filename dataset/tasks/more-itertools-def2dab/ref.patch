@@ -1,0 +1,61 @@
+From def2dabea858b6ecb84ee0c52e6e07929f2c409c Mon Sep 17 00:00:00 2001
+From: itzzdev09 <devved90@gmail.com>
+Date: Sun, 30 Aug 2026 09:57:33 +0530
+Subject: [PATCH] Fix one()/only() dropping a falsy user-supplied exception
+
+`one(it, too_long=exc)` and `only(it, too_long=exc)` used
+`raise too_long or ValueError(msg)`, so a `too_long`/`too_short` whose
+instances are falsy (e.g. an Exception subclass overriding `__bool__`)
+was discarded and the default `ValueError` raised instead.
+
+Switch to explicit `is not None` checks, and only build the default
+message when no custom exception is supplied so a faulty `__repr__` on
+the iterable's items can't shadow the requested exception.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+---
+ more_itertools/more.py | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index d435c2e..fc6f832 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -658,13 +658,16 @@ def one(iterable, too_short=None, too_long=None):
+     iterator = iter(iterable)
+     for first in iterator:
+         for second in iterator:
+-            msg = (
++            if too_long is not None:
++                raise too_long
++            raise ValueError(
+                 f'Expected exactly one item in iterable, but got {first!r}, '
+                 f'{second!r}, and perhaps more.'
+             )
+-            raise too_long or ValueError(msg)
+         return first
+-    raise too_short or ValueError('too few items in iterable (expected 1)')
++    if too_short is not None:
++        raise too_short
++    raise ValueError('too few items in iterable (expected 1)')
+ 
+ 
+ def raise_(exception, *args):
+@@ -3681,11 +3684,12 @@ def only(iterable, default=None, too_long=None):
+     iterator = iter(iterable)
+     for first in iterator:
+         for second in iterator:
+-            msg = (
++            if too_long is not None:
++                raise too_long
++            raise ValueError(
+                 f'Expected exactly one item in iterable, but got {first!r}, '
+                 f'{second!r}, and perhaps more.'
+             )
+-            raise too_long or ValueError(msg)
+         return first
+     return default
+ 
+-- 
+2.53.0
+

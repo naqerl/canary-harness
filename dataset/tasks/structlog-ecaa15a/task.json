@@ -1,0 +1,13 @@
+{
+  "repo": "structlog",
+  "sha": "ecaa15ac6b166ebca9f2b4f5cfdb4c4ec138a602",
+  "parent": "7f7a221aed6bbff3c13cefd7effe14cc4f0cfc24",
+  "prompt": "stdlib: add support for stacklevel (#763)\n\n* stdlib: add support for stacklevel\n\n* Add changelog entry\n\n* Keep order\n\n* Fix wrong adjustment\n\n* Clarify comment\n\n* Clarify changelog",
+  "prod_files": [
+    "src/structlog/_frames.py",
+    "src/structlog/stdlib.py"
+  ],
+  "test_files": [
+    "tests/test_frames.py"
+  ]
+}

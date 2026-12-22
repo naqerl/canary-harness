@@ -1,0 +1,12 @@
+{
+  "repo": "pluggy",
+  "sha": "aa6e1f43a240b4aea292c576994d214d5aa1d4ff",
+  "parent": "21186ba2b7146ef20b1c2f8fe95d4cd138235da3",
+  "prompt": "Do not bind callables stored on the plugin instance\n\ngetattr() hands out values found in an instance __dict__ or a __slots__\nslot as they are, without running the descriptor protocol. The\ngetattr_static rewrite bound them anyway, so a hookimpl assigned in\n__init__ was called with the plugin as its first argument, and a\nhookimpl in a slot was dropped entirely because getattr_static returns\nthe member descriptor rather than the stored function.\n\nBoth regressions were silent: the first produced a wrong result, the\nsecond no hook call at all.\n\n_get_hookable and _hook_marker_holder duplicated the same type dispatch\nand could disagree; _get_hookable returned None on a path that was\nunreachable behind an assert. They are now one _static_hook_attr()\nreturning both the marker holder and the callable, so the two can no\nlonger drift and every branch is reachable.\n\nAlso exercise the hook bodies in test_get_hookcallers_no_duplicates,\nwhich were the only uncovered lines left in the test suite.\n\nCo-Authored-By: Claude Opus 5 <ai@anthropic.com>\nCo-Authored-By: Claude Code <ai@anthropic.com>",
+  "prod_files": [
+    "src/pluggy/_manager.py"
+  ],
+  "test_files": [
+    "testing/test_pluginmanager.py"
+  ]
+}

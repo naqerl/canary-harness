@@ -1,0 +1,12 @@
+{
+  "repo": "packaging",
+  "sha": "ba0188d4f1e3a376f37b6264d9aa8ce378f42dd5",
+  "parent": "189a76d54d64899adbca907c2a3efa5b6befdb28",
+  "prompt": "feat(specifiers): add accepted-version relation helpers (#1313)\n\n* feat(specifiers): add set relation helpers\n\n* Refine SpecifierSet relation helper names\n\n* Revert \"Refine SpecifierSet relation helper names\"\n\nThis reverts commit 6d141822b187e3a3805d7210b9dcab274b46d1ae.\n\n* chore: drop unused type ignore\n\nSigned-off-by: Henry Schreiner <henryfs@princeton.edu>\n\n* docs: clarify relation helper error cases\n\n---------\n\nSigned-off-by: Henry Schreiner <henryfs@princeton.edu>\nCo-authored-by: r266-tech <r266-tech@users.noreply.github.com>\nCo-authored-by: Henry Schreiner <henryfs@princeton.edu>\nCo-authored-by: Damian Shaw <damian.peter.shaw@gmail.com>",
+  "prod_files": [
+    "src/packaging/specifiers.py"
+  ],
+  "test_files": [
+    "tests/test_specifiers.py"
+  ]
+}

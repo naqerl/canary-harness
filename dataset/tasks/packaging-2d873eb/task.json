@@ -1,0 +1,12 @@
+{
+  "repo": "packaging",
+  "sha": "2d873eb6002021a8c007c933fbdab58b37a5079b",
+  "parent": "413d006fadf5b9b14d78ad444201d8189bff8c64",
+  "prompt": "fix(metadata): fold every line boundary when writing headers (#1356)\n\n* fix(metadata): fold every line boundary when writing headers\n\n* fix(metadata): clarify fold rationale, add end-to-end regression test\n\nThe header injection only happens on CPython releases without the\nCVE-2024-6923 fix; patched releases raise HeaderWriteError for a bare\ncarriage return instead. Reword the comment and changelog to say so, add\nthe PR reference, and test the fold through Metadata.as_rfc822() and the\nexotic-boundary rejection in Summary validation.\n\nAssisted-by: ClaudeCode:claude-fable-5\n\n* docs: reduce changelog entry\n\nSigned-off-by: Henry Schreiner <henryfs@princeton.edu>\n\n---------\n\nSigned-off-by: Henry Schreiner <henryfs@princeton.edu>\nCo-authored-by: Henry Schreiner <henryfs@princeton.edu>",
+  "prod_files": [
+    "src/packaging/metadata.py"
+  ],
+  "test_files": [
+    "tests/test_metadata.py"
+  ]
+}

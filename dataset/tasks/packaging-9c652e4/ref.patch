@@ -1,0 +1,74 @@
+From 9c652e4b4ced3c94f133a1b91c726023f0950b4f Mon Sep 17 00:00:00 2001
+From: Evo <r2668940489@gmail.com>
+Date: Mon, 20 Jul 2026 23:58:36 +0800
+Subject: [PATCH] feat(pylock): allow select() to prefer source distributions
+ (#1334)
+
+* feat(pylock): allow select() to prefer source distributions
+
+* test(pylock): preserve fallback coverage for sdist preference
+
+* Apply review suggestion for sdist predicate
+
+* Cover sdist-only predicate calls
+
+* test(pylock): clarify distribution fixture name
+
+---------
+
+Co-authored-by: r266-tech <r266-tech@users.noreply.github.com>
+---
+ src/packaging/pylock.py | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/src/packaging/pylock.py b/src/packaging/pylock.py
+index 46ad083..e55770d 100644
+--- a/src/packaging/pylock.py
++++ b/src/packaging/pylock.py
+@@ -750,6 +750,7 @@ class Pylock:
+         tags: Sequence[Tag] | None = None,
+         extras: Collection[str] | None = None,
+         dependency_groups: Collection[str] | None = None,
++        prefer_sdist_predicate: Callable[[NormalizedName], bool] | None = None,
+     ) -> Iterator[
+         tuple[
+             Package,
+@@ -771,11 +772,19 @@ class Pylock:
+         The *dependency_groups* parameter represents the groups to install. If
+         unspecified, the default groups are used.
+ 
++        The *prefer_sdist_predicate* parameter is called for packages with a source
++        distribution. If it returns ``True``, the source distribution is selected
++        before attempting wheel compatibility. If no source distribution is
++        available, wheel selection proceeds as usual without calling the predicate.
++
+         This method must be used on valid Pylock instances (i.e. one obtained
+         from :meth:`Pylock.from_dict` or if constructed manually, after calling
+         :meth:`Pylock.validate`).
+ 
+         .. versionadded:: 26.1
++
++        .. versionchanged:: 26.3
++            Added the *prefer_sdist_predicate* parameter.
+         """
+         compatible_tags_selector = create_compatible_tags_selector(tags or sys_tags())
+ 
+@@ -885,6 +894,15 @@ class Pylock:
+             elif package.archive is not None:
+                 yield package, package.archive
+ 
++            # - Else if source preference selects an available
++            #   :ref:`pylock-packages-sdist`:
++            elif (
++                package.sdist is not None
++                and prefer_sdist_predicate is not None
++                and prefer_sdist_predicate(package.name)
++            ):
++                yield package, package.sdist
++
+             # - Else if there are entries for :ref:`pylock-packages-wheels`:
+             elif package.wheels:
+                 # #. Look for the appropriate wheel file based on
+-- 
+2.53.0
+

@@ -1,0 +1,13 @@
+{
+  "repo": "pyjwt",
+  "sha": "5b8622773358e56d3d3c0a9acf404809ff34433a",
+  "parent": "04947d75dc45ba1a4a66eaa2b24fbb0eb512ceab",
+  "prompt": "fix: enforce ECDSA curve validation per RFC 7518 Section 3.4\n\nECAlgorithm now validates that a key's elliptic curve matches the\nalgorithm being used (e.g. ES256 requires P-256, ES384 requires P-384).\nPreviously, any EC key could be used with any ECDSA algorithm, allowing\nweaker curves like P-192 to be used for ES256 verification.\n\n- Add optional expected_curve parameter to ECAlgorithm.__init__\n- Add _validate_curve method called during prepare_key\n- Update get_default_algorithms to pass correct curves\n- Fix test_encode_decode_ecdsa_related_algorithms to use correct keys",
+  "prod_files": [
+    "jwt/algorithms.py"
+  ],
+  "test_files": [
+    "tests/test_algorithms.py",
+    "tests/test_api_jws.py"
+  ]
+}

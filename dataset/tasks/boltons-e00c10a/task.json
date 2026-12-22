@@ -1,0 +1,14 @@
+{
+  "repo": "boltons",
+  "sha": "e00c10a809525027b8167fbb7ac233cfc25a01f5",
+  "parent": "efff866a3b66fdafc817894390742e1d8bc025e5",
+  "prompt": "setutils, listutils: streamline bulk removal and fix list bounds (#440)\n\ndifference_update/intersection_update looped discard() per item; every\n384 scattered removals that triggers a full O(n) _compact, making bulk\nremoval O(n*k/384). Rebuild once in O(n) when the removal count exceeds\nthe compaction threshold. Fixes #{{ISSUE_NUMBER}}\n\nCo-authored-by: Mahmoud Hashemi <mahmoud@hatnote.com>",
+  "prod_files": [
+    "boltons/listutils.py",
+    "boltons/setutils.py"
+  ],
+  "test_files": [
+    "tests/test_listutils.py",
+    "tests/test_setutils.py"
+  ]
+}

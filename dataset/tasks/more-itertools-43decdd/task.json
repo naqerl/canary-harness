@@ -1,0 +1,12 @@
+{
+  "repo": "more-itertools",
+  "sha": "43decdd76072519fbf1392fb3d066ad26601c147",
+  "parent": "c5538f9ff7f3fa92ac0fe378b5c70486494c040b",
+  "prompt": "Support negative start/stop in iter_index for general iterables\n\niter_index has a fast path for objects with an .index method (str, list)\nand a slow path for general iterables that uses islice. The fast path\naccepts negative start/stop with the usual from-the-end semantics, but\nthe slow path crashed with 'Indices for islice() must be None or an\ninteger' because islice rejects negative indices, so the two paths\ndisagreed (the existing tests assert they agree for list and iter).\n\nWhen start or stop is negative on the slow path, materialize the\niterable to a tuple and use its .index, matching the fast path. The\ncommon non-negative path stays fully lazy.",
+  "prod_files": [
+    "more_itertools/recipes.py"
+  ],
+  "test_files": [
+    "tests/test_recipes.py"
+  ]
+}

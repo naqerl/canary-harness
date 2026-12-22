@@ -1,0 +1,12 @@
+{
+  "repo": "marshmallow",
+  "sha": "902f99c4151d1f0c4c3b8e8dfbafc7b6a76aeaa6",
+  "parent": "3207be31474530f7c0685dfbd7b4faca5b35fbf5",
+  "prompt": "Fix URL validator rejecting a fragment after an empty path (#3016)\n\n* Fix URL validator rejecting a fragment after an empty path\n\n`validate.URL` rejected absolute URLs whose fragment follows an empty\npath with no query, such as `https://example.com#frag`. RFC 3986 permits\na fragment after an empty path, and anchor links to a domain root are\ncommon in practice.\n\nAllow `#` to introduce the URL tail so the fragment is accepted. This\nalso makes a bare `#frag` valid in relative mode, matching the existing\nhandling of a bare `?query`.\n\n* Add changelog entry for URL fragment fix (:pr:`3016`)\n\n* Remove explanatory comment per review\n\n* credit\n\n---------\n\nCo-authored-by: Steven Loria <git@stevenloria.com>",
+  "prod_files": [
+    "src/marshmallow/validate.py"
+  ],
+  "test_files": [
+    "tests/test_validate.py"
+  ]
+}

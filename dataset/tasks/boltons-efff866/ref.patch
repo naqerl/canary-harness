@@ -1,0 +1,50 @@
+From efff866a3b66fdafc817894390742e1d8bc025e5 Mon Sep 17 00:00:00 2001
+From: Ali Zulfiqar <codewithfourtix@gmail.com>
+Date: Mon, 7 Sep 2026 14:00:24 +0500
+Subject: [PATCH] mathutils: preserve empty Bits through conversions (#468)
+
+* Preserve empty Bits across binary and byte conversions
+
+Signed-off-by: Ali Zulfiqar <codewithfourtix@gmail.com>
+
+* Address review feedback and strengthen regression coverage
+
+Signed-off-by: Ali Zulfiqar <codewithfourtix@gmail.com>
+
+---------
+
+Signed-off-by: Ali Zulfiqar <codewithfourtix@gmail.com>
+---
+ boltons/mathutils.py | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/boltons/mathutils.py b/boltons/mathutils.py
+index 668cda6..9cc530c 100644
+--- a/boltons/mathutils.py
++++ b/boltons/mathutils.py
+@@ -208,9 +208,13 @@ class Bits:
+         return [c == '1' for c in self.as_bin()]
+ 
+     def as_bin(self):
++        if not self.len:
++            return ''
+         return f'{{0:0{self.len}b}}'.format(self.val)
+ 
+     def as_hex(self):
++        if not self.len:
++            return ''
+         # make template to pad out to number of bytes necessary to represent bits
+         tmpl = f'%0{2 * (self.len // 8 + ((self.len % 8) != 0))}X'
+         ret = tmpl % self.val
+@@ -234,6 +238,8 @@ class Bits:
+     def from_hex(cls, hex):
+         if isinstance(hex, bytes):
+             hex = hex.decode('ascii')
++        if hex == '':
++            return cls('')
+         if not hex.startswith('0x'):
+             hex = '0x' + hex
+         return cls(hex)
+-- 
+2.53.0
+

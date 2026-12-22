@@ -1,0 +1,7 @@
+Code in this repository is provided under the MIT License.
+
+Task bundles, instruction-file corpus, policy bundles, predicates, scorers and the
+analysis scripts in `analysis/` are derived from the replication package of
+arXiv:2612.30697 (Zenodo 10.5281/zenodo.23597530), licensed CC-BY-4.0.
+Attribution: Christoph Treude, "Canaries in the Harness: Investigating Instruction
+Compliance in Coding Agents", arXiv:2612.30697.

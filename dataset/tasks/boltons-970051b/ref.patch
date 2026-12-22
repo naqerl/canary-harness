@@ -1,0 +1,54 @@
+From 970051b66474ac37383c5d990c169c794e20eb88 Mon Sep 17 00:00:00 2001
+From: Eirik Botten Nicolaysen <eirik@ecodeco.no>
+Date: Mon, 7 Sep 2026 10:42:27 +0200
+Subject: [PATCH] namedutils: reject empty type and field names (#462)
+
+`all()` returns True for the empty string, so an empty name passed both
+ValueError checks in the validation loop and reached `name[0].isdigit()`,
+raising IndexError instead of the intended ValueError. Both namedtuple and
+namedlist were affected, for an empty field name and an empty typename.
+
+The rename branch a few lines above already guards with `or not name`; add
+the same guard to the validation loop and extend the message, which was
+vacuously true for the empty string.
+---
+ boltons/namedutils.py | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/boltons/namedutils.py b/boltons/namedutils.py
+index 0311f81..25b486e 100644
+--- a/boltons/namedutils.py
++++ b/boltons/namedutils.py
+@@ -160,10 +160,10 @@ def namedtuple(typename, field_names, verbose=False, rename=False):
+                 field_names[index] = '_%d' % index
+             seen.add(name)
+     for name in [typename] + field_names:
+-        if not all(c.isalnum() or c == '_' for c in name):
+-            raise ValueError('Type names and field names can only contain '
+-                             'alphanumeric characters and underscores: %r'
+-                             % name)
++        if not name or not all(c.isalnum() or c == '_' for c in name):
++            raise ValueError('Type names and field names must be non-empty '
++                             'and can only contain alphanumeric characters '
++                             'and underscores: %r' % name)
+         if _iskeyword(name):
+             raise ValueError('Type names and field names cannot be a '
+                              'keyword: %r' % name)
+@@ -319,10 +319,10 @@ def namedlist(typename, field_names, verbose=False, rename=False):
+                 field_names[index] = '_%d' % index
+             seen.add(name)
+     for name in [typename] + field_names:
+-        if not all(c.isalnum() or c == '_' for c in name):
+-            raise ValueError('Type names and field names can only contain '
+-                             'alphanumeric characters and underscores: %r'
+-                             % name)
++        if not name or not all(c.isalnum() or c == '_' for c in name):
++            raise ValueError('Type names and field names must be non-empty '
++                             'and can only contain alphanumeric characters '
++                             'and underscores: %r' % name)
+         if _iskeyword(name):
+             raise ValueError('Type names and field names cannot be a '
+                              'keyword: %r' % name)
+-- 
+2.53.0
+

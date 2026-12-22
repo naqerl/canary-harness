@@ -1,0 +1,57 @@
+From 79032b3f93740e1e2430f9fe3937f2f3810d0975 Mon Sep 17 00:00:00 2001
+From: Ash Berlin-Taylor <ash_github@firemirror.com>
+Date: Sat, 2 May 2026 10:21:07 +0100
+Subject: [PATCH] Use WeakKeyDictionary for WRITE_LOCKS to prevent file object
+ leaks (#807)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+* Use WeakKeyDictionary for WRITE_LOCKS to prevent file object leaks
+
+File objects registered in WRITE_LOCKS were never released, causing a
+memory leak in long-running processes that open many log files (e.g.,
+task executors creating a per-task BytesLogger or WriteLogger).
+
+WeakKeyDictionary stores keys as weak references, so entries expire
+automatically when the last strong reference to a file object is
+dropped — no manual cleanup needed.
+
+Closes #806 (no need to expose it, we tidy it up correctly ourselves)
+
+* docs: rewrite changelog from user's perspective
+
+* tests: adapt style
+
+---------
+
+Co-authored-by: Hynek Schlawack <hs@ox.cx>
+---
+ src/structlog/_output.py | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/src/structlog/_output.py b/src/structlog/_output.py
+index b1612de..bfa3ef4 100644
+--- a/src/structlog/_output.py
++++ b/src/structlog/_output.py
+@@ -12,13 +12,16 @@ from __future__ import annotations
+ import copy
+ import sys
+ import threading
++import weakref
+ 
+ from pickle import PicklingError
+ from sys import stderr, stdout
+ from typing import IO, Any, BinaryIO, TextIO
+ 
+ 
+-WRITE_LOCKS: dict[IO[Any], threading.Lock] = {}
++WRITE_LOCKS: weakref.WeakKeyDictionary[IO[Any], threading.Lock] = (
++    weakref.WeakKeyDictionary()
++)
+ 
+ 
+ def _get_lock_for_file(file: IO[Any]) -> threading.Lock:
+-- 
+2.53.0
+

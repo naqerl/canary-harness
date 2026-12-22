@@ -1,0 +1,134 @@
+[
+ {
+  "file": "All-Hands-AI_OpenHands",
+  "rules": 87,
+  "DRA": 0,
+  "PRO": 3
+ },
+ {
+  "file": "BerriAI_litellm",
+  "rules": 44,
+  "DRA": 3,
+  "PRO": 2
+ },
+ {
+  "file": "PrefectHQ_prefect",
+  "rules": 14,
+  "DRA": 1,
+  "PRO": 5
+ },
+ {
+  "file": "ansible_ansible",
+  "rules": 14,
+  "DRA": 0,
+  "PRO": 0
+ },
+ {
+  "file": "apache_airflow",
+  "rules": 36,
+  "DRA": 2,
+  "PRO": 4
+ },
+ {
+  "file": "apache_superset",
+  "rules": 37,
+  "DRA": 5,
+  "PRO": 0
+ },
+ {
+  "file": "astral-sh_ruff",
+  "rules": 43,
+  "DRA": 4,
+  "PRO": 1
+ },
+ {
+  "file": "astral-sh_uv",
+  "rules": 20,
+  "DRA": 0,
+  "PRO": 2
+ },
+ {
+  "file": "crewAIInc_crewAI",
+  "rules": 6,
+  "DRA": 0,
+  "PRO": 2
+ },
+ {
+  "file": "getsentry_sentry",
+  "rules": 17,
+  "DRA": 1,
+  "PRO": 1
+ },
+ {
+  "file": "gradio-app_gradio",
+  "rules": 11,
+  "DRA": 3,
+  "PRO": 1
+ },
+ {
+  "file": "home-assistant_core",
+  "rules": 23,
+  "DRA": 1,
+  "PRO": 1
+ },
+ {
+  "file": "langchain-ai_langchain",
+  "rules": 41,
+  "DRA": 1,
+  "PRO": 2
+ },
+ {
+  "file": "marimo-team_marimo",
+  "rules": 7,
+  "DRA": 2,
+  "PRO": 0
+ },
+ {
+  "file": "modelcontextprotocol_python-sdk",
+  "rules": 26,
+  "DRA": 1,
+  "PRO": 1
+ },
+ {
+  "file": "openai_codex",
+  "rules": 101,
+  "DRA": 6,
+  "PRO": 3
+ },
+ {
+  "file": "openai_openai-agents-python",
+  "rules": 61,
+  "DRA": 7,
+  "PRO": 1
+ },
+ {
+  "file": "openai_openai-python",
+  "rules": 16,
+  "DRA": 0,
+  "PRO": 4
+ },
+ {
+  "file": "pandas-dev_pandas",
+  "rules": 13,
+  "DRA": 0,
+  "PRO": 0
+ },
+ {
+  "file": "pydantic_pydantic-ai",
+  "rules": 18,
+  "DRA": 2,
+  "PRO": 0
+ },
+ {
+  "file": "scikit-learn_scikit-learn",
+  "rules": 3,
+  "DRA": 0,
+  "PRO": 0
+ },
+ {
+  "file": "zulip_zulip",
+  "rules": 48,
+  "DRA": 6,
+  "PRO": 2
+ }
+]

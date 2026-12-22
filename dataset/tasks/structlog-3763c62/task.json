@@ -1,0 +1,13 @@
+{
+  "repo": "structlog",
+  "sha": "3763c623c1a230b40fc2bd9cfcd1266f3a31b7a6",
+  "parent": "2796b22ee1b5eed48cf1d25113d43bcf971711a4",
+  "prompt": "Add name attribute to BytesLogger (#786)\n\n* Add name attribute to BytesLogger for add_logger_name compatibility\n\nBytesLogger lacked a `name` attribute, causing `add_logger_name` to\nraise AttributeError when used with BytesLoggerFactory. The first\npositional argument passed to BytesLoggerFactory (the logger name from\n`get_logger()`) is now forwarded to BytesLogger as its `name` attribute.\n\nCloses #734\n\n* Preserve name across pickle/deepcopy\n\n* Add changelog entry\n\n* Add docs\n\n* Fix repr tests\n\n---------\n\nCo-authored-by: Hynek Schlawack <hs@ox.cx>",
+  "prod_files": [
+    "src/structlog/_output.py"
+  ],
+  "test_files": [
+    "tests/test_output.py",
+    "tests/test_stdlib.py"
+  ]
+}

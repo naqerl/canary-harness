@@ -1,0 +1,12 @@
+{
+  "repo": "packaging",
+  "sha": "b80e6eb0a6c0f61dcaa9b1587f3aab370263dc65",
+  "parent": "3db4261366eebeb802574458dd037b3e13515e2e",
+  "prompt": "fix(pylock): respect explicitly empty environments in select() (#1362)\n\nCo-authored-by: r266-tech <r266-tech@users.noreply.github.com>",
+  "prod_files": [
+    "src/packaging/pylock.py"
+  ],
+  "test_files": [
+    "tests/test_pylock_select.py"
+  ]
+}

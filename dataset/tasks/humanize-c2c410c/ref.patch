@@ -1,0 +1,32 @@
+From c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b Mon Sep 17 00:00:00 2001
+From: Charlie Tonneslan <cst0520@gmail.com>
+Date: Thu, 25 Jun 2026 16:38:22 -0400
+Subject: [PATCH] Stop printing two minus signs in fractional for a negative
+ mixed number (#320)
+
+Signed-off-by: Charlie Tonneslan <cst0520@gmail.com>
+---
+ src/humanize/number.py | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index f4dcb05..1cbfc2b 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -367,7 +367,12 @@ def fractional(value: NumberOrString) -> str:
+     if not whole_number:
+         return f"{numerator:.0f}/{denominator:.0f}"
+ 
+-    return f"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}"
++    # int() truncates toward zero, so for a negative number both
++    # whole_number and numerator carry the minus sign, which prints as
++    # "-1 -3/10". The sign already rides on the whole part; absorb it
++    # from the fractional part so the result reads as a normal mixed
++    # fraction.
++    return f"{whole_number:.0f} {abs(numerator):.0f}/{denominator:.0f}"
+ 
+ 
+ def scientific(value: NumberOrString, precision: int = 2) -> str:
+-- 
+2.53.0
+

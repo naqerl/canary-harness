@@ -1,0 +1,12 @@
+{
+  "repo": "pyjwt",
+  "sha": "412cb67a93363812ae4029d6a95f5d4d40ab2609",
+  "parent": "53e9381ef9e529ea196bf862e445e90b264ef940",
+  "prompt": "fix: close HTTPError to prevent ResourceWarning on Python 3.14 (#1133)\n\n* fix: close HTTPError response to prevent ResourceWarning on Python 3.14\n\nOn Python 3.14, urllib.error.HTTPError objects that are not explicitly\nclosed produce a ResourceWarning during garbage collection. Since\nHTTPError is both a URLError subclass and a response-like object\n(inheriting from tempfile._TemporaryFileWrapper via addinfourl), it\nmust be closed to release the underlying resource.\n\nThis adds an explicit e.close() call in the except handler of\nPyJWKClient.fetch_data() when the caught exception is an HTTPError.\n\nFixes #1128\n\n* [pre-commit.ci] auto fixes from pre-commit.com hooks\n\nfor more information, see https://pre-commit.ci\n\n* fix: use BytesIO for HTTPError fp in test to fix Python 3.9 compatibility\n\nOn Python 3.9, HTTPError(fp=None).close() triggers a KeyError in\ntempfile.SpooledTemporaryFile.__getattr__ because the internal 'file'\ndict key doesn't exist. Using io.BytesIO(b\"\") as the fp argument\nprovides a valid file-like object that can be closed on all Python\nversions.\n\nAlso adds CHANGELOG.rst entry for the HTTPError close fix.\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>\n\n---------\nCo-authored-by: Claude Opus 4.6 <noreply@anthropic.com>",
+  "prod_files": [
+    "jwt/jwks_client.py"
+  ],
+  "test_files": [
+    "tests/test_jwks_client.py"
+  ]
+}

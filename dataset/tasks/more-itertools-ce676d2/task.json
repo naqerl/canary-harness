@@ -1,0 +1,12 @@
+{
+  "repo": "more-itertools",
+  "sha": "ce676d24136e6efa932df8a4f3bf4801b89e1dd0",
+  "parent": "d92f081a089714e0aa92434c797fdd1a06da1290",
+  "prompt": "Do not yield an empty list for an empty iterable when maxsplit is 0\n\nsplit_before, split_after and split_when share a maxsplit == 0 fast path\nthat yields list(iterable) unconditionally, so an empty iterable produced\n[[]] while every other maxsplit produced []. Their slow paths return\nnothing for an empty iterable - split_before and split_after via 'if buf',\nsplit_when via its StopIteration early return - and test_empty_collection\nand test_empty_iterable already pin that, but neither passed maxsplit, so\nneither reached the fast path.\n\nsplit_at is left alone: its slow path yields the trailing empty list, which\nmatches ''.split(',', 0) == [''].",
+  "prod_files": [
+    "more_itertools/more.py"
+  ],
+  "test_files": [
+    "tests/test_more.py"
+  ]
+}

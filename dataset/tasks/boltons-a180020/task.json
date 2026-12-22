@@ -1,0 +1,12 @@
+{
+  "repo": "boltons",
+  "sha": "a180020c760b532e8889f161d97d05647adfee8c",
+  "parent": "e00c10a809525027b8167fbb7ac233cfc25a01f5",
+  "prompt": "setutils: flatten inputs to IndexedSet.update (#474)\n\n* Fix IndexedSet.update with multiple iterables\n\n* Test IndexedSet.update argument flattening and tuple elements\n\n* Document IndexedSet.update fix",
+  "prod_files": [
+    "boltons/setutils.py"
+  ],
+  "test_files": [
+    "tests/test_setutils.py"
+  ]
+}

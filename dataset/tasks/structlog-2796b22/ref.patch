@@ -1,0 +1,152 @@
+From 2796b22ee1b5eed48cf1d25113d43bcf971711a4 Mon Sep 17 00:00:00 2001
+From: Frank Sachsenheim <funkyfuture@users.noreply.github.com>
+Date: Sun, 10 May 2026 14:46:02 +0200
+Subject: [PATCH] Monochrome Rich traceback rendering w/
+ ConsoleRenderer(colors=False) (#794)
+
+* RichTracebackFormatter: Extends type annotation to allow no monochrome output
+
+The None isn't specified as Literal, b/c ruff tells us how to express this.
+
+* ConsoleRenderer: When colors=False, set monochrome output for RichTracebackFormatter
+
+* Use ternary & use identity to detect defaults
+
+* Test switching back to colors
+
+* Docs and changelogs
+
+---------
+
+Co-authored-by: Hynek Schlawack <hs@ox.cx>
+---
+ src/structlog/dev.py | 54 ++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 49 insertions(+), 5 deletions(-)
+
+diff --git a/src/structlog/dev.py b/src/structlog/dev.py
+index c521ea1..7cef73f 100644
+--- a/src/structlog/dev.py
++++ b/src/structlog/dev.py
+@@ -409,11 +409,14 @@ class RichTracebackFormatter:
+         *word_wrap* is now True by default.
+ 
+     .. versionadded:: 25.4.0 *code_width*
++
++    .. versionchanged:: 26.1.0
++       ``None`` is now valid for *color_system* and disables color output.
+     """
+ 
+-    color_system: Literal[
+-        "auto", "standard", "256", "truecolor", "windows"
+-    ] = "truecolor"
++    color_system: (
++        Literal["auto", "standard", "256", "truecolor", "windows"] | None
++    ) = "truecolor"
+     show_locals: bool = True
+     max_frames: int = 100
+     theme: str | None = None
+@@ -471,6 +474,8 @@ if rich is None:
+             name="rich",
+         )
+ 
++    rich_monochrome_traceback = rich_traceback
++
+ else:
+     rich_traceback = RichTracebackFormatter()
+     """
+@@ -484,6 +489,19 @@ else:
+     .. versionadded:: 21.2.0
+     """
+ 
++    rich_monochrome_traceback = RichTracebackFormatter(color_system=None)
++    """
++    Pretty-print *exc_info* to *sio* using the Rich package w/o colors.
++
++    To be passed into `ConsoleRenderer`'s ``exception_formatter`` argument.
++
++    This is a `RichTracebackFormatter` with default arguments except for
++    ``color_system=None``, and used by default if Rich is installed and colors
++    are disabled.
++
++    .. versionadded:: 26.1.0
++    """
++
+ 
+ def better_traceback(sio: TextIO, exc_info: ExcInfo) -> None:
+     """
+@@ -509,8 +527,11 @@ def better_traceback(sio: TextIO, exc_info: ExcInfo) -> None:
+ 
+ if rich is not None:
+     default_exception_formatter = rich_traceback
++    default_monochrome_exception_formatter = rich_monochrome_traceback
+ elif better_exceptions is not None:
+-    default_exception_formatter = better_traceback
++    default_exception_formatter = default_monochrome_exception_formatter = (
++        better_traceback
++    )
+     warnings.warn(
+         "better-exceptions support is deprecated and will be removed "
+         "in a future release. Use Rich instead.",
+@@ -518,7 +539,9 @@ elif better_exceptions is not None:
+         stacklevel=2,
+     )
+ else:
+-    default_exception_formatter = plain_traceback
++    default_exception_formatter = default_monochrome_exception_formatter = (
++        plain_traceback
++    )
+ 
+ 
+ class ConsoleRenderer:
+@@ -636,6 +659,8 @@ class ConsoleRenderer:
+     .. versionadded:: 23.2.0 *timestamp_key*
+     .. versionadded:: 23.3.0 *columns*
+     .. versionadded:: 24.2.0 *pad_level*
++    .. versionchanged:: 26.1.0
++       The default exception formatter is now monochrome if colors are disabled.
+     """
+ 
+     _default_column_formatter: ColumnFormatter
+@@ -685,6 +710,9 @@ class ConsoleRenderer:
+         self._event_key = event_key
+         self._pad_level = pad_level
+ 
++        if exception_formatter is default_exception_formatter and not colors:
++            self.exception_formatter = default_monochrome_exception_formatter
++
+         if columns is None:
+             self._configure_columns()
+             return
+@@ -1021,6 +1049,9 @@ class ConsoleRenderer:
+     def colors(self, value: bool) -> None:
+         """
+         .. versionadded:: 25.5.0
++
++        .. versionchanged:: 26.1.0
++           Also switches to monochrome exception formatting if colors are disabled.
+         """
+         self._colors = value
+         self._styles = self.get_default_column_styles(
+@@ -1028,6 +1059,19 @@ class ConsoleRenderer:
+         )
+         self._level_styles = self.get_default_level_styles(value)
+ 
++        # Flip default exception formatter if configured to use one of the
++        # default ones.
++        if self.exception_formatter is (
++            default_exception_formatter
++        ) or self.exception_formatter is (
++            default_monochrome_exception_formatter
++        ):
++            self.exception_formatter = (
++                default_exception_formatter
++                if value
++                else default_monochrome_exception_formatter
++            )
++
+         self._configure_columns()
+ 
+     @property
+-- 
+2.53.0
+

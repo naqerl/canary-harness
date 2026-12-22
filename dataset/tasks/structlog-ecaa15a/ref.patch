@@ -1,0 +1,112 @@
+From ecaa15ac6b166ebca9f2b4f5cfdb4c4ec138a602 Mon Sep 17 00:00:00 2001
+From: Hynek Schlawack <hs@ox.cx>
+Date: Sat, 25 Oct 2025 14:47:46 +0200
+Subject: [PATCH] stdlib: add support for stacklevel (#763)
+
+* stdlib: add support for stacklevel
+
+* Add changelog entry
+
+* Keep order
+
+* Fix wrong adjustment
+
+* Clarify comment
+
+* Clarify changelog
+---
+ src/structlog/_frames.py | 15 ++++++++++++++-
+ src/structlog/stdlib.py  | 18 +++++++++++++++---
+ 2 files changed, 29 insertions(+), 4 deletions(-)
+
+diff --git a/src/structlog/_frames.py b/src/structlog/_frames.py
+index 6acd754..57841af 100644
+--- a/src/structlog/_frames.py
++++ b/src/structlog/_frames.py
+@@ -36,6 +36,7 @@ def _format_exception(exc_info: ExcInfo) -> str:
+ def _find_first_app_frame_and_name(
+     additional_ignores: list[str] | None = None,
+     *,
++    stacklevel: int | None = None,
+     _getframe: Callable[[], FrameType] = sys._getframe,
+ ) -> tuple[FrameType, str]:
+     """
+@@ -45,6 +46,9 @@ def _find_first_app_frame_and_name(
+         additional_ignores:
+             Additional names with which the first frame must not start.
+ 
++        stacklevel:
++            After getting out of structlog, skip this many frames.
++
+         _getframe:
+             Callable to find current frame. Only for testing to avoid
+             monkeypatching of sys._getframe.
+@@ -52,15 +56,24 @@ def _find_first_app_frame_and_name(
+     Returns:
+         tuple of (frame, name)
+     """
+-    ignores = tuple(["structlog"] + (additional_ignores or []))
++    ignores = ("structlog", *tuple(additional_ignores or ()))
+     f = _ASYNC_CALLING_STACK.get(_getframe())
+     name = f.f_globals.get("__name__") or "?"
++
+     while name.startswith(ignores):
+         if f.f_back is None:
+             name = "?"
+             break
+         f = f.f_back
+         name = f.f_globals.get("__name__") or "?"
++
++    if stacklevel is not None:
++        for _ in range(stacklevel):
++            if f.f_back is None:
++                break
++            f = f.f_back
++            name = f.f_globals.get("__name__") or "?"
++
+     return f, name
+ 
+ 
+diff --git a/src/structlog/stdlib.py b/src/structlog/stdlib.py
+index dc4c94a..608a40e 100644
+--- a/src/structlog/stdlib.py
++++ b/src/structlog/stdlib.py
+@@ -130,7 +130,15 @@ class _FixedFindCallerLogger(logging.Logger):
+         This logger gets set as the default one when using LoggerFactory.
+         """
+         sinfo: str | None
+-        f, _name = _find_first_app_frame_and_name(["logging"])
++        # stdlib logging passes stacklevel=1 from log methods like .warning(),
++        # but we've already skipped those frames by ignoring "logging", so we
++        # need to adjust stacklevel down by 1. We need to manually drop
++        # logging frames, because there's cases where we call logging methods
++        # from within structlog and the stacklevel offsets don't work anymore.
++        adjusted_stacklevel = max(0, stacklevel - 1) if stacklevel else None
++        f, _name = _find_first_app_frame_and_name(
++            ["logging"], stacklevel=adjusted_stacklevel
++        )
+         sinfo = _format_stack(f) if stack_info else None
+ 
+         return f.f_code.co_filename, f.f_lineno, f.f_code.co_name, sinfo
+@@ -323,12 +331,16 @@ class BoundLogger(BoundLoggerBase):
+         self._logger.setLevel(level)
+ 
+     def findCaller(
+-        self, stack_info: bool = False
++        self, stack_info: bool = False, stacklevel: int = 1
+     ) -> tuple[str, int, str, str | None]:
+         """
+         Calls :meth:`logging.Logger.findCaller` with unmodified arguments.
+         """
+-        return self._logger.findCaller(stack_info=stack_info)
++        # No need for stacklevel-adjustments since we're within structlog and
++        # our frames are ignored unconditionally.
++        return self._logger.findCaller(
++            stack_info=stack_info, stacklevel=stacklevel
++        )
+ 
+     def makeRecord(
+         self,
+-- 
+2.53.0
+

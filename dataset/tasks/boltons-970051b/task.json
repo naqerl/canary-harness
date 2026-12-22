@@ -1,0 +1,12 @@
+{
+  "repo": "boltons",
+  "sha": "970051b66474ac37383c5d990c169c794e20eb88",
+  "parent": "9decba3e5736f61180eec274420ced0e572e30e6",
+  "prompt": "namedutils: reject empty type and field names (#462)\n\n`all()` returns True for the empty string, so an empty name passed both\nValueError checks in the validation loop and reached `name[0].isdigit()`,\nraising IndexError instead of the intended ValueError. Both namedtuple and\nnamedlist were affected, for an empty field name and an empty typename.\n\nThe rename branch a few lines above already guards with `or not name`; add\nthe same guard to the validation loop and extend the message, which was\nvacuously true for the empty string.",
+  "prod_files": [
+    "boltons/namedutils.py"
+  ],
+  "test_files": [
+    "tests/test_namedutils.py"
+  ]
+}

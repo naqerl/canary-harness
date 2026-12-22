@@ -1,0 +1,15 @@
+{
+  "repo": "tenacity",
+  "sha": "389aab8b2688f7a1df41c2dd7797eeb18c8baff9",
+  "parent": "a09999688c8d3bb3d4ca1716748009954cc7c4d0",
+  "prompt": "fix: restore support for falsy wait values and callable + strategy (#694)\n\nThree runtime regressions from the mypy-strictness stack (#679, #677), all\nA/B verified against a2af454. None were caught by the test suite, and all\nthree only fire once a retry actually happens, so happy-path callers see\nnothing until production.\n\n1. `Retrying(wait=None)`, `wait=0` and `wait=sum([])` now raise\n   `TypeError: 'NoneType' object is not callable` from inside `iter()`.\n   #679 removed the `if self.wait:` guard on the grounds that `truthy-bool`\n   proved it always true -- but that only holds for the *declared* type.\n   Untyped callers pass `None`/`0` to mean \"no wait\", and `sum([])` over an\n   empty strategy list returns the int 0. The `TypeError` is raised outside\n   the attempt's try/except, so it escapes uncaught and destroys the caller's\n   real exception. Restore the guard with a local `truthy-bool` suppression\n   explaining why the \"impossible\" branch is reachable. `before`, `after`,\n   `before_sleep` and `retry_error_callback` all kept their `is not None`\n   guards; `wait` was the only one dropped.\n\n2. `plain_callable + wait_strategy` now raises `TypeError`. `WaitBaseT`\n   admits plain callables, and a function has no `__add__`, so this went\n   through `wait_base.__radd__` -- which #677 narrowed to `int`. Widen it to\n   `WaitBaseT | int` and build the `wait_combine` again. `5 + strategy` is\n   still rejected, now via `NotImplemented` rather than a combination that\n   fails later. The parameter stays `int` rather than `Literal[0]` because\n   typeshed's `sum()` protocol requires `__radd__(x: int)`; narrowing it\n   would make every `sum()` over strategies need a `type: ignore`.\n\n3. `wait_combine.__call__` passed the state as `retry_state=`, which crashes\n   on any `WaitBaseT` callable whose parameter has another name. Pass it\n   positionally, as `BaseRetrying._run_wait` already does.\n\nAdds regression tests for all three plus the async path -- the original\nchange shipped with no test covering any of them.\n\nChange-Id: Ia40c32a22cdac09cbfba4280fb0a7f0c2cb7b7e0",
+  "prod_files": [
+    "tenacity/__init__.py",
+    "tenacity/asyncio/__init__.py",
+    "tenacity/wait.py"
+  ],
+  "test_files": [
+    "tests/test_asyncio.py",
+    "tests/test_tenacity.py"
+  ]
+}

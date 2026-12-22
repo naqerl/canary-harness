@@ -1,0 +1,47 @@
+From 902f99c4151d1f0c4c3b8e8dfbafc7b6a76aeaa6 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ha=C3=AFm=20Dimer?=
+ <94395445+hdimer@users.noreply.github.com>
+Date: Sat, 8 Aug 2026 07:24:08 -0700
+Subject: [PATCH] Fix URL validator rejecting a fragment after an empty path
+ (#3016)
+
+* Fix URL validator rejecting a fragment after an empty path
+
+`validate.URL` rejected absolute URLs whose fragment follows an empty
+path with no query, such as `https://example.com#frag`. RFC 3986 permits
+a fragment after an empty path, and anchor links to a domain root are
+common in practice.
+
+Allow `#` to introduce the URL tail so the fragment is accepted. This
+also makes a bare `#frag` valid in relative mode, matching the existing
+handling of a bare `?query`.
+
+* Add changelog entry for URL fragment fix (:pr:`3016`)
+
+* Remove explanatory comment per review
+
+* credit
+
+---------
+
+Co-authored-by: Steven Loria <git@stevenloria.com>
+---
+ src/marshmallow/validate.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/marshmallow/validate.py b/src/marshmallow/validate.py
+index 3463a474..35c0e8bc 100644
+--- a/src/marshmallow/validate.py
++++ b/src/marshmallow/validate.py
+@@ -157,7 +157,7 @@ class URL(Validator):
+                     r"(?::\d+)?",
+                 )
+             )
+-            relative_part = r"(?:/?|[/?]\S+)\Z"
++            relative_part = r"(?:/?|[/?#]\S+)\Z"
+ 
+             if relative:
+                 if absolute:
+-- 
+2.53.0
+

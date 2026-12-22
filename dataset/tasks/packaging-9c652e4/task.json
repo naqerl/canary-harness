@@ -1,0 +1,12 @@
+{
+  "repo": "packaging",
+  "sha": "9c652e4b4ced3c94f133a1b91c726023f0950b4f",
+  "parent": "8af75907bf1140071a6a706874fcf1d73cc39c71",
+  "prompt": "feat(pylock): allow select() to prefer source distributions (#1334)\n\n* feat(pylock): allow select() to prefer source distributions\n\n* test(pylock): preserve fallback coverage for sdist preference\n\n* Apply review suggestion for sdist predicate\n\n* Cover sdist-only predicate calls\n\n* test(pylock): clarify distribution fixture name\n\n---------\n\nCo-authored-by: r266-tech <r266-tech@users.noreply.github.com>",
+  "prod_files": [
+    "src/packaging/pylock.py"
+  ],
+  "test_files": [
+    "tests/test_pylock_select.py"
+  ]
+}

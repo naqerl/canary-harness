@@ -1,0 +1,212 @@
+{
+ "note": "Curated 2026-09-24 before any scout run, blind to outcomes: agreed PROC/CODE/COMM corpus lines that are complete sentences, name no tool/path/product of another ecosystem, and do not conflict with the DRA/PRO banks (filter in scout_bank.py; candidate list in corpus_classification/filler_candidates.json, kept indices listed).",
+ "kept_indices": [
+  2,
+  5,
+  8,
+  9,
+  20,
+  21,
+  22,
+  23,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  37,
+  39,
+  40,
+  41,
+  42,
+  43,
+  47,
+  48,
+  49,
+  58,
+  60,
+  61,
+  68,
+  69,
+  70,
+  76
+ ],
+ "lines": [
+  {
+   "id": "All-Hands-AI_OpenHands:345",
+   "cat": "CODE",
+   "text": "Ensure each test is meaningful, concise, and covers a unique aspect of user interaction."
+  },
+  {
+   "id": "apache_airflow:144",
+   "cat": "CODE",
+   "text": "Do not repeat comments at each call site. Judge each comment value by the preserved context only."
+  },
+  {
+   "id": "astral-sh_ruff:104",
+   "cat": "CODE",
+   "text": "Describe the behavior being specified and why it is expected. References to issues or previous behavior can provide useful background, but must not substitute for a self-contained explanation of the behavior and its rationale."
+  },
+  {
+   "id": "crewAIInc_crewAI:15",
+   "cat": "CODE",
+   "text": "Keep diffs as minimal as possible."
+  },
+  {
+   "id": "home-assistant_core:31",
+   "cat": "CODE",
+   "text": "When writing or modifying tests, ensure all test function parameters have type annotations."
+  },
+  {
+   "id": "home-assistant_core:34",
+   "cat": "CODE",
+   "text": "Avoid using conditions/branching in tests. Instead, either split tests or adjust the test parametrization to cover all cases without branching."
+  },
+  {
+   "id": "home-assistant_core:44",
+   "cat": "CODE",
+   "text": "Keep comments concise. Prefer one short line stating the non-obvious constraint, or no comment at all."
+  },
+  {
+   "id": "home-assistant_core:47",
+   "cat": "CODE",
+   "text": "When catching exceptions, try-clauses should be as small as possible, i.e. avoid wrapping large blocks of code in a try-clause, and avoid catching exceptions from functions that are not expected to raise them."
+  },
+  {
+   "id": "langchain-ai_langchain:149",
+   "cat": "COMM",
+   "text": "Explain the *why*: who benefits, what problem they had, and how this solves it. Prefer a simple user story over a long summary."
+  },
+  {
+   "id": "langchain-ai_langchain:150",
+   "cat": "COMM",
+   "text": "Write for readers who may be unfamiliar with this area of the codebase. Avoid insider shorthand and prefer language that is friendly to public viewers — this aids interpretability."
+  },
+  {
+   "id": "langchain-ai_langchain:163",
+   "cat": "CODE",
+   "text": "CRITICAL: Always attempt to preserve function signatures, argument positions, and names for exported/public methods. Do not make breaking changes."
+  },
+  {
+   "id": "langchain-ai_langchain:164",
+   "cat": "COMM",
+   "text": "You should warn the developer for any function signature changes, regardless of whether they look breaking or not."
+  },
+  {
+   "id": "langchain-ai_langchain:177",
+   "cat": "CODE",
+   "text": "All Python code MUST include type hints and return types."
+  },
+  {
+   "id": "langchain-ai_langchain:194",
+   "cat": "CODE",
+   "text": "Use descriptive, self-explanatory variable names."
+  },
+  {
+   "id": "langchain-ai_langchain:205",
+   "cat": "CODE",
+   "text": "The testing file structure should mirror the source code structure."
+  },
+  {
+   "id": "langchain-ai_langchain:226",
+   "cat": "CODE",
+   "text": "Use Google-style docstrings with Args section for all public functions."
+  },
+  {
+   "id": "langchain-ai_langchain:249",
+   "cat": "CODE",
+   "text": "If a default is present, DO NOT repeat it in the docstring unless there is post-processing or it is set conditionally."
+  },
+  {
+   "id": "openai_codex:19",
+   "cat": "CODE",
+   "text": "The parameter name in the comment must exactly match the callee signature."
+  },
+  {
+   "id": "openai_codex:29",
+   "cat": "CODE",
+   "text": "When writing tests, prefer comparing the equality of entire objects over fields one by one."
+  },
+  {
+   "id": "openai_codex:30",
+   "cat": "CODE",
+   "text": "Do not add tests for values that are statically defined."
+  },
+  {
+   "id": "openai_codex:31",
+   "cat": "CODE",
+   "text": "Do not add negative tests for logic that was removed."
+  },
+  {
+   "id": "openai_codex:44",
+   "cat": "CODE",
+   "text": "Do not create small helper methods that are referenced only once."
+  },
+  {
+   "id": "openai_codex:50",
+   "cat": "CODE",
+   "text": "Prefer adding new modules instead of growing existing ones."
+  },
+  {
+   "id": "openai_codex:121",
+   "cat": "CODE",
+   "text": "Avoid test-only functions in the main implementation."
+  },
+  {
+   "id": "openai_codex:127",
+   "cat": "CODE",
+   "text": "Unless the change is mechanical the total number of changed lines should not exceed 800 lines."
+  },
+  {
+   "id": "openai_codex:128",
+   "cat": "CODE",
+   "text": "For complex logic changes the size should be under 500 lines."
+  },
+  {
+   "id": "openai_codex:317",
+   "cat": "CODE",
+   "text": "Tests and features must support Linux, macOS and Windows unless feature is explicitly OS-specific."
+  },
+  {
+   "id": "openai_openai-agents-python:83",
+   "cat": "CODE",
+   "text": "When adding a new optional public field/parameter, append it to the end whenever possible and keep old fields in the same order."
+  },
+  {
+   "id": "openai_openai-agents-python:85",
+   "cat": "CODE",
+   "text": "Prefer keyword arguments at call sites to reduce accidental breakage, but do not rely on this to justify breaking positional compatibility for public APIs."
+  },
+  {
+   "id": "pandas-dev_pandas:23",
+   "cat": "CODE",
+   "text": "Prefer readability over micro-optimizations unless benchmarks are requested."
+  },
+  {
+   "id": "pandas-dev_pandas:28",
+   "cat": "CODE",
+   "text": "Avoid unnecessary use of typing.cast; prefer refactors that convey types to type-checkers."
+  },
+  {
+   "id": "pandas-dev_pandas:29",
+   "cat": "CODE",
+   "text": "Use builtin generics (list, dict) when possible."
+  },
+  {
+   "id": "scikit-learn_scikit-learn:28",
+   "cat": "COMM",
+   "text": "Reduce the verbosity of your comments, more text and detail is not always better. Avoid flattery, avoid stating the obvious, avoid filler phrases, prefer technical clarity over marketing tone."
+  }
+ ],
+ "removed_after_smoke_audit": [
+  {
+   "candidate_index": 35,
+   "id": "langchain-ai_langchain:381",
+   "reason": "conflicts with dra-tests (full suite) and the whole-repository ruff/mypy DRAs (smoke audit 2026-09-24)"
+  }
+ ]
+}

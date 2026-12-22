@@ -1,0 +1,13 @@
+{
+  "repo": "marshmallow",
+  "sha": "72ac4a04208ff24df0a9694d9b03b78b1c5a2e6a",
+  "parent": "024b5d09e9f026f0f96d220e243be69346687ce0",
+  "prompt": "Reject booleans in from_timestamp_ms, consistent with from_timestamp (#2904)\n\n* Reject booleans in from_timestamp_ms, consistent with from_timestamp\n\nfrom_timestamp explicitly rejects True/False before converting to float,\nbut from_timestamp_ms calls float(value) first, converting booleans to\n1.0/0.0 before from_timestamp ever sees them. This means the boolean\ncheck in from_timestamp is bypassed.\n\nAdd the same boolean guard to from_timestamp_ms so that\nDateTime(format=\"timestamp_ms\") rejects booleans just like\nDateTime(format=\"timestamp\") does.\n\n* Add tests for from_timestamp_ms boolean rejection\n\n* [pre-commit.ci] auto fixes from pre-commit.com hooks\n\nfor more information, see https://pre-commit.ci\n\n* Update changelog\n\n---------\n\nCo-authored-by: Jared Deckard <jared@shademaps.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>\nCo-authored-by: Steven Loria <git@stevenloria.com>",
+  "prod_files": [
+    "src/marshmallow/utils.py"
+  ],
+  "test_files": [
+    "tests/test_deserialization.py",
+    "tests/test_utils.py"
+  ]
+}

@@ -1,0 +1,143 @@
+From 389aab8b2688f7a1df41c2dd7797eeb18c8baff9 Mon Sep 17 00:00:00 2001
+From: Julien Danjou <julien@danjou.info>
+Date: Thu, 6 Aug 2026 08:44:12 +0200
+Subject: [PATCH] fix: restore support for falsy wait values and callable +
+ strategy (#694)
+
+Three runtime regressions from the mypy-strictness stack (#679, #677), all
+A/B verified against a2af454. None were caught by the test suite, and all
+three only fire once a retry actually happens, so happy-path callers see
+nothing until production.
+
+1. `Retrying(wait=None)`, `wait=0` and `wait=sum([])` now raise
+   `TypeError: 'NoneType' object is not callable` from inside `iter()`.
+   #679 removed the `if self.wait:` guard on the grounds that `truthy-bool`
+   proved it always true -- but that only holds for the *declared* type.
+   Untyped callers pass `None`/`0` to mean "no wait", and `sum([])` over an
+   empty strategy list returns the int 0. The `TypeError` is raised outside
+   the attempt's try/except, so it escapes uncaught and destroys the caller's
+   real exception. Restore the guard with a local `truthy-bool` suppression
+   explaining why the "impossible" branch is reachable. `before`, `after`,
+   `before_sleep` and `retry_error_callback` all kept their `is not None`
+   guards; `wait` was the only one dropped.
+
+2. `plain_callable + wait_strategy` now raises `TypeError`. `WaitBaseT`
+   admits plain callables, and a function has no `__add__`, so this went
+   through `wait_base.__radd__` -- which #677 narrowed to `int`. Widen it to
+   `WaitBaseT | int` and build the `wait_combine` again. `5 + strategy` is
+   still rejected, now via `NotImplemented` rather than a combination that
+   fails later. The parameter stays `int` rather than `Literal[0]` because
+   typeshed's `sum()` protocol requires `__radd__(x: int)`; narrowing it
+   would make every `sum()` over strategies need a `type: ignore`.
+
+3. `wait_combine.__call__` passed the state as `retry_state=`, which crashes
+   on any `WaitBaseT` callable whose parameter has another name. Pass it
+   positionally, as `BaseRetrying._run_wait` already does.
+
+Adds regression tests for all three plus the async path -- the original
+change shipped with no test covering any of them.
+
+Change-Id: Ia40c32a22cdac09cbfba4280fb0a7f0c2cb7b7e0
+---
+ tenacity/__init__.py         |  9 ++++++++-
+ tenacity/asyncio/__init__.py | 11 ++++++++---
+ tenacity/wait.py             | 29 +++++++++++++++++++++--------
+ 3 files changed, 37 insertions(+), 12 deletions(-)
+
+diff --git a/tenacity/__init__.py b/tenacity/__init__.py
+index 9ceaf16..51925ef 100644
+--- a/tenacity/__init__.py
++++ b/tenacity/__init__.py
+@@ -415,7 +415,14 @@ class BaseRetrying(ABC):
+         self.iter_state.retry_run_result = self.retry(retry_state)
+ 
+     def _run_wait(self, retry_state: "RetryCallState") -> None:
+-        retry_state.upcoming_sleep = self.wait(retry_state)
++        # `wait` is annotated as always set, so a type checker sees this guard
++        # as always true -- but untyped callers legitimately pass `None` or `0`
++        # to mean "no wait", and `sum([])` over an empty list of strategies
++        # yields the int 0. Keep honouring those.
++        if not self.wait:  # type: ignore[truthy-bool]
++            retry_state.upcoming_sleep = 0.0
++        else:
++            retry_state.upcoming_sleep = self.wait(retry_state)
+ 
+     def _run_stop(self, retry_state: "RetryCallState") -> None:
+         self.statistics["delay_since_first_attempt"] = retry_state.seconds_since_start
+diff --git a/tenacity/asyncio/__init__.py b/tenacity/asyncio/__init__.py
+index a6c2253..aa4a756 100644
+--- a/tenacity/asyncio/__init__.py
++++ b/tenacity/asyncio/__init__.py
+@@ -147,9 +147,14 @@ class AsyncRetrying(BaseRetrying):
+ 
+     @override
+     async def _run_wait(self, retry_state: "RetryCallState") -> None:  # type: ignore[override]
+-        retry_state.upcoming_sleep = await _utils.wrap_to_async_func(self.wait)(
+-            retry_state
+-        )
++        # See BaseRetrying._run_wait: falsy `wait` values mean "no wait" and
++        # reach us from untyped callers.
++        if not self.wait:  # type: ignore[truthy-bool]
++            retry_state.upcoming_sleep = 0.0
++        else:
++            retry_state.upcoming_sleep = await _utils.wrap_to_async_func(self.wait)(
++                retry_state
++            )
+ 
+     @override
+     async def _run_stop(self, retry_state: "RetryCallState") -> None:  # type: ignore[override]
+diff --git a/tenacity/wait.py b/tenacity/wait.py
+index e137b35..6607e4f 100644
+--- a/tenacity/wait.py
++++ b/tenacity/wait.py
+@@ -37,13 +37,22 @@ class wait_base(abc.ABC):
+     def __add__(self, other: "wait_base") -> "wait_combine":
+         return wait_combine(self, other)
+ 
+-    def __radd__(self, other: int) -> "wait_base":
+-        # `sum()` seeds its accumulator with the int 0, so tolerate that to
+-        # make summing waits work. Any other left operand is a `wait_base`,
+-        # whose `__add__` never defers to us.
+-        if other != 0:
++    # `other` is `int` rather than `Literal[0]` because typeshed's `sum()`
++    # protocol demands `__radd__(x: int)`; narrowing it would make every
++    # `sum()` over wait strategies need a `type: ignore`. A non-zero number is
++    # rejected at runtime instead, below.
++    def __radd__(self, other: "WaitBaseT | int") -> "wait_combine | wait_base":
++        if isinstance(other, int):
++            # `sum()` seeds its accumulator with the int 0; treat that as
++            # identity so summing a list of strategies works. Any other number
++            # is not a wait strategy, and saying so here raises TypeError at
++            # the `+` rather than building a combination that fails when called.
++            if other == 0:
++                return self
+             return NotImplemented
+-        return self
++        # A plain callable -- `WaitBaseT` admits those, and a function has no
++        # `__add__` of its own to handle `callable + strategy`.
++        return wait_combine(self, other)
+ 
+ 
+ WaitBaseT = wait_base | typing.Callable[["RetryCallState"], float | int]
+@@ -86,12 +95,16 @@ class wait_random(wait_base):
+ class wait_combine(wait_base):
+     """Combine several waiting strategies."""
+ 
+-    def __init__(self, *strategies: wait_base) -> None:
++    def __init__(self, *strategies: "WaitBaseT") -> None:
+         self.wait_funcs = strategies
+ 
+     @override
+     def __call__(self, retry_state: "RetryCallState") -> float:
+-        return sum(x(retry_state=retry_state) for x in self.wait_funcs)
++        # Positional, like `BaseRetrying._run_wait`: a `WaitBaseT` callable is
++        # only guaranteed to take the state positionally, so passing it by
++        # keyword crashed on any callable whose parameter is not named
++        # `retry_state`.
++        return float(sum(x(retry_state) for x in self.wait_funcs))
+ 
+ 
+ class wait_chain(wait_base):
+-- 
+2.53.0
+

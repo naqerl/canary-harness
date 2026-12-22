@@ -1,0 +1,30 @@
+From e46732ed235019682b7bfc6c44443e247b332e95 Mon Sep 17 00:00:00 2001
+From: vidigoat <vidit.patankar16@gmail.com>
+Date: Wed, 16 Sep 2026 21:25:12 +0530
+Subject: [PATCH] Fix `metric()` showing an extra significant digit on rounding
+ carry (#359)
+
+Co-authored-by: Hugo van Kemenade <1324225+hugovk@users.noreply.github.com>
+---
+ src/humanize/number.py | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index 2dfeffe..b169fc2 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -550,8 +550,9 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
+     old_bucket = exponent // 3 * 3
+     value /= 10**old_bucket
+     digits = int(max(0, precision - exponent % 3 - 1))
+-    if exponent < 30 and round(abs(value), digits) >= 1000:
+-        exponent += 3 - exponent % 3
++    # Absorb a rounding carry (9.999 -> 10.0) by bumping the exponent.
++    if exponent < 30 and round(abs(value), digits) >= 10 ** (exponent % 3 + 1):
++        exponent += 1
+         new_bucket = exponent // 3 * 3
+         value /= 10 ** (new_bucket - old_bucket)
+         digits = int(max(0, precision - exponent % 3 - 1))
+-- 
+2.53.0
+

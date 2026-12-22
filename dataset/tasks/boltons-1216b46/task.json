@@ -1,0 +1,20 @@
+{
+  "repo": "boltons",
+  "sha": "1216b467c10b852d08aa6895c80b6b9ec8f990d8",
+  "parent": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+  "prompt": "Complete September PR sweep for 26.2.0 (#481)\n\nFold #463, #466, #476, #478, #460, #459, and #477 with focused regressions and 26.2.0 release notes.\n\nVerified 672 local tests and the full GitHub Actions matrix before merge.\n\nCo-authored-by: Ali Zulfiqar <codewithfourtix@gmail.com>\nCo-authored-by: Guo Jiarui <799423879@qq.com>\nCo-authored-by: Nikolaus Schuetz <nikolauspschuetz@gmail.com>\nCo-authored-by: Raiyan Zaman <77029110+rzaman8677@users.noreply.github.com>",
+  "prod_files": [
+    "boltons/cacheutils.py",
+    "boltons/jsonutils.py",
+    "boltons/strutils.py",
+    "boltons/urlutils.py"
+  ],
+  "test_files": [
+    "tests/test_cacheutils.py",
+    "tests/test_jsonutils.py",
+    "tests/test_namedutils.py",
+    "tests/test_statsutils.py",
+    "tests/test_strutils.py",
+    "tests/test_urlutils.py"
+  ]
+}

@@ -1,0 +1,54 @@
+From 65374df0c31cdc45acc4435741779298201306a2 Mon Sep 17 00:00:00 2001
+From: rstar327 <rockstar00327@outlook.com>
+Date: Wed, 25 Mar 2026 18:18:11 -0400
+Subject: [PATCH] Fix OneOf.options() emitting phantom entries when labels
+ outnumber choices (#2909)
+
+* fix(validate): truncate OneOf.options() to choices length
+
+* style(validate): add strict=True to zip call for ruff B905
+
+* Update authors and changelog
+
+---------
+
+Co-authored-by: Steven Loria <git@stevenloria.com>
+---
+ src/marshmallow/validate.py | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/src/marshmallow/validate.py b/src/marshmallow/validate.py
+index ca551149..abe3f9dc 100644
+--- a/src/marshmallow/validate.py
++++ b/src/marshmallow/validate.py
+@@ -5,7 +5,6 @@ from __future__ import annotations
+ import re
+ import typing
+ from abc import ABC, abstractmethod
+-from itertools import zip_longest
+ from operator import attrgetter
+ 
+ from marshmallow.exceptions import ValidationError
+@@ -626,9 +625,17 @@ class OneOf(Validator):
+             of an attribute of the choice objects. Defaults to `str()`.
+         """
+         valuegetter = valuegetter if callable(valuegetter) else attrgetter(valuegetter)
+-        pairs = zip_longest(self.choices, self.labels, fillvalue="")
++        choices = tuple(self.choices)
++        labels = tuple(self.labels)
++        # Pad labels with empty strings if fewer than choices, truncate if more
++        padded_labels = labels[: len(choices)] + ("",) * max(
++            0, len(choices) - len(labels)
++        )
+ 
+-        return ((valuegetter(choice), label) for choice, label in pairs)
++        return (
++            (valuegetter(choice), label)
++            for choice, label in zip(choices, padded_labels, strict=True)
++        )
+ 
+ 
+ class ContainsOnly(OneOf):
+-- 
+2.53.0
+

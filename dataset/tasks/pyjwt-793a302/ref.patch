@@ -1,0 +1,68 @@
+From 793a30279584fcf2db889363b0db1f6d38d74e97 Mon Sep 17 00:00:00 2001
+From: Bing Gao <gaobing1230@gmail.com>
+Date: Sun, 13 Sep 2026 04:18:49 +0200
+Subject: [PATCH] fix: raise PyJWTError (not TypeError) for non-numeric
+ exp/nbf/iat claims (#1186)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+* fix: raise PyJWTError instead of TypeError for non-numeric exp/nbf/iat
+
+_validate_iat/_validate_nbf/_validate_exp call int(payload[claim]) and
+only catch ValueError, which int() raises for non-numeric strings. A
+list, dict, or null claim value makes int() raise TypeError instead,
+which leaks out uncaught -- so a crafted token crashes any caller that
+only handles jwt.PyJWTError, bypassing the exception contract.
+
+Broaden the handlers to except (ValueError, TypeError) so these values
+raise the intended DecodeError / InvalidIssuedAtError.
+
+* Potential fix for pull request finding
+
+Co-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>
+
+* fix: catch overflow in numeric claim validation
+
+---------
+
+Co-authored-by: Asif Saif Uddin {"Auvi":"অভি"} <auvipy@gmail.com>
+Co-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>
+---
+ jwt/api_jwt.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/jwt/api_jwt.py b/jwt/api_jwt.py
+index 051ed34..9fae8d8 100644
+--- a/jwt/api_jwt.py
++++ b/jwt/api_jwt.py
+@@ -475,7 +475,7 @@ class PyJWT:
+     ) -> None:
+         try:
+             iat = int(payload["iat"])
+-        except ValueError:
++        except (ValueError, TypeError, OverflowError):
+             raise InvalidIssuedAtError(
+                 "Issued At claim (iat) must be an integer."
+             ) from None
+@@ -490,7 +490,7 @@ class PyJWT:
+     ) -> None:
+         try:
+             nbf = int(payload["nbf"])
+-        except ValueError:
++        except (ValueError, TypeError, OverflowError):
+             raise DecodeError("Not Before claim (nbf) must be an integer.") from None
+ 
+         if nbf > (now + leeway):
+@@ -504,7 +504,7 @@ class PyJWT:
+     ) -> None:
+         try:
+             exp = int(payload["exp"])
+-        except ValueError:
++        except (ValueError, TypeError, OverflowError):
+             raise DecodeError(
+                 "Expiration Time claim (exp) must be an integer."
+             ) from None
+-- 
+2.53.0
+

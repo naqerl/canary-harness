@@ -1,0 +1,60 @@
+From ce676d24136e6efa932df8a4f3bf4801b89e1dd0 Mon Sep 17 00:00:00 2001
+From: Dylan Pulver <dylanpulver@users.noreply.github.com>
+Date: Fri, 4 Sep 2026 00:44:41 +0300
+Subject: [PATCH] Do not yield an empty list for an empty iterable when
+ maxsplit is 0
+
+split_before, split_after and split_when share a maxsplit == 0 fast path
+that yields list(iterable) unconditionally, so an empty iterable produced
+[[]] while every other maxsplit produced []. Their slow paths return
+nothing for an empty iterable - split_before and split_after via 'if buf',
+split_when via its StopIteration early return - and test_empty_collection
+and test_empty_iterable already pin that, but neither passed maxsplit, so
+neither reached the fast path.
+
+split_at is left alone: its slow path yields the trailing empty list, which
+matches ''.split(',', 0) == [''].
+---
+ more_itertools/more.py | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index eec094f..9af3065 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1618,7 +1618,9 @@ def split_before(iterable, pred, maxsplit=-1):
+         [[0, 1, 2], [3, 4, 5], [6, 7, 8, 9]]
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        buf = list(iterable)
++        if buf:
++            yield buf
+         return
+ 
+     buf = []
+@@ -1654,7 +1656,9 @@ def split_after(iterable, pred, maxsplit=-1):
+ 
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        buf = list(iterable)
++        if buf:
++            yield buf
+         return
+ 
+     buf = []
+@@ -1694,7 +1698,9 @@ def split_when(iterable, pred, maxsplit=-1):
+ 
+     """
+     if maxsplit == 0:
+-        yield list(iterable)
++        buf = list(iterable)
++        if buf:
++            yield buf
+         return
+ 
+     it = iter(iterable)
+-- 
+2.53.0
+

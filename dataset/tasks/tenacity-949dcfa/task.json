@@ -1,0 +1,12 @@
+{
+  "repo": "tenacity",
+  "sha": "949dcfa6c0a4f0109dbbd019ff58208a580d185b",
+  "parent": "389aab8b2688f7a1df41c2dd7797eeb18c8baff9",
+  "prompt": "fix: read the tornado global live instead of an import-time snapshot (#696)\n\n#679 replaced `if tornado:` with a `_HAS_TORNADO` bool computed once at\nimport, to stop `truthy-bool` flagging the module object as always true.\nBut only one of the two call sites was converted: the `retry()` decorator\nstill dereferences the live `tornado` global right after testing the\nsnapshot. The two desync as soon as anything reassigns the global.\n\nA/B verified against a2af454: `tenacity.tornado = None` followed by any\n`@tenacity.retry` decoration returned normally before, and now raises\n`AttributeError: 'NoneType' object has no attribute 'gen'`. Nulling the\nmodule global is the standard way a downstream suite exercises the\nnon-tornado path without uninstalling tornado.\n\nReplace the constant with a `_has_tornado()` function so both call sites\nread the live global and cannot drift apart. As a bonus this needs no\n`redundant-expr` suppression: the check reads as a plain return rather than\nthe left operand of an `and`.\n\nChange-Id: I6f0fbb9cad3d4e46599b0cae1b5b60378742fd1f",
+  "prod_files": [
+    "tenacity/__init__.py"
+  ],
+  "test_files": [
+    "tests/test_tornado.py"
+  ]
+}

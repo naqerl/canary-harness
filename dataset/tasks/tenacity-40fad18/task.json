@@ -1,0 +1,12 @@
+{
+  "repo": "tenacity",
+  "sha": "40fad186bae14796567ea6786d8701bdd9d79312",
+  "parent": "29d398bd21af492abeecd9fc9d33c48dc4d5fc08",
+  "prompt": "Accept empty message in retry_if_exception_message (#651)\n\nretry_if_exception_message validated its message/match arguments with\ntruthiness checks (if message and match, if not message and not match).\nAn empty string is a valid message target \u2014 it matches exceptions whose\nstr() is empty, e.g. a bare RuntimeError() \u2014 but 'not message' is True\nfor '', so retry_if_exception_message(message='') wrongly raised\nTypeError('missing 1 required argument'). _check had the same problem:\n'if self.message:' skipped the empty-message branch.\n\nReplace the truthiness guards with 'is None' checks so an empty message\nis accepted and matched. This makes every message matchable, not every\nmessage except the empty one.",
+  "prod_files": [
+    "tenacity/retry.py"
+  ],
+  "test_files": [
+    "tests/test_tenacity.py"
+  ]
+}

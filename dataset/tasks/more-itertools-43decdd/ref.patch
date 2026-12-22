@@ -1,0 +1,41 @@
+From 43decdd76072519fbf1392fb3d066ad26601c147 Mon Sep 17 00:00:00 2001
+From: gaoflow <gaobing1230@gmail.com>
+Date: Wed, 17 Jun 2026 10:42:28 +0200
+Subject: [PATCH] Support negative start/stop in iter_index for general
+ iterables
+
+iter_index has a fast path for objects with an .index method (str, list)
+and a slow path for general iterables that uses islice. The fast path
+accepts negative start/stop with the usual from-the-end semantics, but
+the slow path crashed with 'Indices for islice() must be None or an
+integer' because islice rejects negative indices, so the two paths
+disagreed (the existing tests assert they agree for list and iter).
+
+When start or stop is negative on the slow path, materialize the
+iterable to a tuple and use its .index, matching the fast path. The
+common non-negative path stays fully lazy.
+---
+ more_itertools/recipes.py | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/more_itertools/recipes.py b/more_itertools/recipes.py
+index b984d86..ce22bdc 100644
+--- a/more_itertools/recipes.py
++++ b/more_itertools/recipes.py
+@@ -889,6 +889,13 @@ def iter_index(iterable, value, start=0, stop=None):
+ 
+     """
+     seq_index = getattr(iterable, 'index', None)
++    if seq_index is None and (start < 0 or (stop is not None and stop < 0)):
++        # islice() rejects negative indices, but the fast path (below) accepts
++        # them with the usual from-the-end semantics. Materialize so that both
++        # paths agree for negative *start* / *stop*.
++        iterable = tuple(iterable)
++        seq_index = iterable.index
++
+     if seq_index is None:
+         # Slow path for general iterables
+         iterator = islice(iterable, start, stop)
+-- 
+2.53.0
+

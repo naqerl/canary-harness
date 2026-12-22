@@ -1,0 +1,12 @@
+{
+  "repo": "structlog",
+  "sha": "79032b3f93740e1e2430f9fe3937f2f3810d0975",
+  "parent": "92fd882817a8e6aae192cfe6266fded2d597f522",
+  "prompt": "Use WeakKeyDictionary for WRITE_LOCKS to prevent file object leaks (#807)\n\n* Use WeakKeyDictionary for WRITE_LOCKS to prevent file object leaks\n\nFile objects registered in WRITE_LOCKS were never released, causing a\nmemory leak in long-running processes that open many log files (e.g.,\ntask executors creating a per-task BytesLogger or WriteLogger).\n\nWeakKeyDictionary stores keys as weak references, so entries expire\nautomatically when the last strong reference to a file object is\ndropped \u2014 no manual cleanup needed.\n\nCloses #806 (no need to expose it, we tidy it up correctly ourselves)\n\n* docs: rewrite changelog from user's perspective\n\n* tests: adapt style\n\n---------\n\nCo-authored-by: Hynek Schlawack <hs@ox.cx>",
+  "prod_files": [
+    "src/structlog/_output.py"
+  ],
+  "test_files": [
+    "tests/test_output.py"
+  ]
+}

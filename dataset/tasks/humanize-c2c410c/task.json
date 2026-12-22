@@ -1,0 +1,12 @@
+{
+  "repo": "humanize",
+  "sha": "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b",
+  "parent": "976484a655df046aa6849f440a4f0cd44fc4918c",
+  "prompt": "Stop printing two minus signs in fractional for a negative mixed number (#320)\n\nSigned-off-by: Charlie Tonneslan <cst0520@gmail.com>",
+  "prod_files": [
+    "src/humanize/number.py"
+  ],
+  "test_files": [
+    "tests/test_number.py"
+  ]
+}

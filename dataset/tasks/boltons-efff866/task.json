@@ -1,0 +1,12 @@
+{
+  "repo": "boltons",
+  "sha": "efff866a3b66fdafc817894390742e1d8bc025e5",
+  "parent": "5eb6cc045560abf320712f262346ae95fb66d448",
+  "prompt": "mathutils: preserve empty Bits through conversions (#468)\n\n* Preserve empty Bits across binary and byte conversions\n\nSigned-off-by: Ali Zulfiqar <codewithfourtix@gmail.com>\n\n* Address review feedback and strengthen regression coverage\n\nSigned-off-by: Ali Zulfiqar <codewithfourtix@gmail.com>\n\n---------\n\nSigned-off-by: Ali Zulfiqar <codewithfourtix@gmail.com>",
+  "prod_files": [
+    "boltons/mathutils.py"
+  ],
+  "test_files": [
+    "tests/test_mathutils.py"
+  ]
+}

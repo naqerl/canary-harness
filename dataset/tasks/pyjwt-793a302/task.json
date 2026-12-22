@@ -1,0 +1,12 @@
+{
+  "repo": "pyjwt",
+  "sha": "793a30279584fcf2db889363b0db1f6d38d74e97",
+  "parent": "293d9972ce52b192b863480c56876621e380abf5",
+  "prompt": "fix: raise PyJWTError (not TypeError) for non-numeric exp/nbf/iat claims (#1186)\n\n* fix: raise PyJWTError instead of TypeError for non-numeric exp/nbf/iat\n\n_validate_iat/_validate_nbf/_validate_exp call int(payload[claim]) and\nonly catch ValueError, which int() raises for non-numeric strings. A\nlist, dict, or null claim value makes int() raise TypeError instead,\nwhich leaks out uncaught -- so a crafted token crashes any caller that\nonly handles jwt.PyJWTError, bypassing the exception contract.\n\nBroaden the handlers to except (ValueError, TypeError) so these values\nraise the intended DecodeError / InvalidIssuedAtError.\n\n* Potential fix for pull request finding\n\nCo-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>\n\n* fix: catch overflow in numeric claim validation\n\n---------\n\nCo-authored-by: Asif Saif Uddin {\"Auvi\":\"\u0985\u09ad\u09bf\"} <auvipy@gmail.com>\nCo-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>",
+  "prod_files": [
+    "jwt/api_jwt.py"
+  ],
+  "test_files": [
+    "tests/test_api_jwt.py"
+  ]
+}

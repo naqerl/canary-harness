@@ -1,0 +1,30 @@
+From a180020c760b532e8889f161d97d05647adfee8c Mon Sep 17 00:00:00 2001
+From: Guo Jiarui <799423879@qq.com>
+Date: Mon, 7 Sep 2026 17:01:25 +0800
+Subject: [PATCH] setutils: flatten inputs to IndexedSet.update (#474)
+
+* Fix IndexedSet.update with multiple iterables
+
+* Test IndexedSet.update argument flattening and tuple elements
+
+* Document IndexedSet.update fix
+---
+ boltons/setutils.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/boltons/setutils.py b/boltons/setutils.py
+index 37b4440..c9a0281 100644
+--- a/boltons/setutils.py
++++ b/boltons/setutils.py
+@@ -363,7 +363,7 @@ class IndexedSet(MutableSet):
+         elif len(others) == 1:
+             other = others[0]
+         else:
+-            other = chain(others)
++            other = chain.from_iterable(others)
+         for o in other:
+             self.add(o)
+ 
+-- 
+2.53.0
+

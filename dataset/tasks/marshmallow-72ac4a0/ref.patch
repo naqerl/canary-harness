@@ -1,0 +1,50 @@
+From 72ac4a04208ff24df0a9694d9b03b78b1c5a2e6a Mon Sep 17 00:00:00 2001
+From: Kadir Can Ozden <101993364+bysiber@users.noreply.github.com>
+Date: Thu, 26 Mar 2026 01:33:35 +0300
+Subject: [PATCH] Reject booleans in from_timestamp_ms, consistent with
+ from_timestamp (#2904)
+
+* Reject booleans in from_timestamp_ms, consistent with from_timestamp
+
+from_timestamp explicitly rejects True/False before converting to float,
+but from_timestamp_ms calls float(value) first, converting booleans to
+1.0/0.0 before from_timestamp ever sees them. This means the boolean
+check in from_timestamp is bypassed.
+
+Add the same boolean guard to from_timestamp_ms so that
+DateTime(format="timestamp_ms") rejects booleans just like
+DateTime(format="timestamp") does.
+
+* Add tests for from_timestamp_ms boolean rejection
+
+* [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+for more information, see https://pre-commit.ci
+
+* Update changelog
+
+---------
+
+Co-authored-by: Jared Deckard <jared@shademaps.com>
+Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>
+Co-authored-by: Steven Loria <git@stevenloria.com>
+---
+ src/marshmallow/utils.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/marshmallow/utils.py b/src/marshmallow/utils.py
+index ee24e5e5..bda3c06f 100644
+--- a/src/marshmallow/utils.py
++++ b/src/marshmallow/utils.py
+@@ -55,6 +55,8 @@ def from_timestamp(value: typing.Any) -> dt.datetime:
+ 
+ 
+ def from_timestamp_ms(value: typing.Any) -> dt.datetime:
++    if value is True or value is False:
++        raise ValueError("Not a valid POSIX timestamp")
+     value = float(value)
+     return from_timestamp(value / 1000)
+ 
+-- 
+2.53.0
+

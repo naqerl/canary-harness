@@ -1,0 +1,20 @@
+{
+  "repo": "tenacity",
+  "sha": "a09999688c8d3bb3d4ca1716748009954cc7c4d0",
+  "parent": "b189e156164c970c15a3ffc54842c878f3695289",
+  "prompt": "refactor: mark overridden methods with @override (#682)\n\n* test: fix possibly-undefined and deprecated call sites\n\nTwo more error codes mypy leaves off under `strict`, both with real hits\nin the test suite.\n\n`possibly-undefined`: `test_retry_state` bound `retry_state` only inside\nan `except ExtractCallState` block, then used it unconditionally. Had the\nretry stopped raising, the test would have failed with `NameError` instead\nof a useful assertion. Use `assertRaises` as a context manager, which both\nasserts the exception is raised and binds the state unconditionally.\n\n`deprecated`: `asyncio.iscoroutinefunction` is deprecated since 3.14 and\nremoved in 3.16, and was emitting a `DeprecationWarning` on every test run.\nThe line right below it already asserts the same property via\n`inspect.iscoroutinefunction`, which is the documented replacement, so drop\nthe deprecated call rather than pin the suite to an API that is going away.\n\nChange-Id: I135cf5364f3e471d954c878f2599be7441104971\n\n* refactor: mark overridden methods with @override\n\n`explicit-override` is off under `strict`, and 63 methods across the\nlibrary and tests were overriding a base method without saying so. That\nmakes a whole class of change silently lossy: rename or drop a method on\n`retry_base`/`wait_base`/`stop_base`/`BaseRetrying` and every subclass keeps\nits now-orphaned implementation, still importable, never called again.\n\n`typing.override` only exists from Python 3.12, and tenacity has no runtime\ndependencies, so `_utils` imports it from `typing_extensions` under\nTYPE_CHECKING (as the module already does for `Self`) and falls back to a\nsmall PEP 698 shim at runtime on 3.10/3.11. Type checkers only ever see the\n`typing_extensions` name, so the check works regardless of the interpreter\nmypy runs under.\n\nThat last point exposed a second problem worth fixing here: mypy's\n`python_version` defaults to whatever interpreter runs it, so CI on 3.14 was\nnever verifying that the code is valid on the 3.10 we claim to support. Pin\n`python_version = \"3.10\"` to match `requires-python`. It caught one real\ncase immediately -- `RetryCallState.__getstate__` is only an override from\n3.11 on, where `object.__getstate__` was introduced, so it must not carry\nthe decorator.\n\nVerified `mypy` reports the same result under both a 3.10 and a 3.14\ninterpreter, and the runtime shim sets `__override__` correctly on 3.10.\n\nChange-Id: Ide71dd204215e82012f6a9b1afc725dd7c5db8ee",
+  "prod_files": [
+    "tenacity/__init__.py",
+    "tenacity/_utils.py",
+    "tenacity/asyncio/__init__.py",
+    "tenacity/asyncio/retry.py",
+    "tenacity/retry.py",
+    "tenacity/stop.py",
+    "tenacity/tornadoweb.py",
+    "tenacity/wait.py"
+  ],
+  "test_files": [
+    "tests/test_after.py",
+    "tests/test_tenacity.py"
+  ]
+}

@@ -1,0 +1,149 @@
+From 1216b467c10b852d08aa6895c80b6b9ec8f990d8 Mon Sep 17 00:00:00 2001
+From: Mahmoud Hashemi <mahmoud@hatnote.com>
+Date: Mon, 7 Sep 2026 03:37:10 -0700
+Subject: [PATCH] Complete September PR sweep for 26.2.0 (#481)
+
+Fold #463, #466, #476, #478, #460, #459, and #477 with focused regressions and 26.2.0 release notes.
+
+Verified 672 local tests and the full GitHub Actions matrix before merge.
+
+Co-authored-by: Ali Zulfiqar <codewithfourtix@gmail.com>
+Co-authored-by: Guo Jiarui <799423879@qq.com>
+Co-authored-by: Nikolaus Schuetz <nikolauspschuetz@gmail.com>
+Co-authored-by: Raiyan Zaman <77029110+rzaman8677@users.noreply.github.com>
+---
+ boltons/cacheutils.py | 23 +++++++++++------------
+ boltons/jsonutils.py  | 16 ++++++----------
+ boltons/strutils.py   |  3 +++
+ boltons/urlutils.py   |  2 +-
+ 4 files changed, 21 insertions(+), 23 deletions(-)
+
+diff --git a/boltons/cacheutils.py b/boltons/cacheutils.py
+index 856bf19..ee13a17 100644
+--- a/boltons/cacheutils.py
++++ b/boltons/cacheutils.py
+@@ -293,18 +293,17 @@ class LRI(dict):
+                 self[key] = default
+                 return default
+ 
+-    def update(self, E, **F):
++    def update(self, E=(), **F):
+         # E and F are throwback names to the dict() __doc__
+         with self._lock:
+-            if E is self:
+-                return
+             setitem = self.__setitem__
+-            if callable(getattr(E, 'keys', None)):
+-                for k in E.keys():
+-                    setitem(k, E[k])
+-            else:
+-                for k, v in E:
+-                    setitem(k, v)
++            if E is not self:
++                if callable(getattr(E, 'keys', None)):
++                    for k in E.keys():
++                        setitem(k, E[k])
++                else:
++                    for k, v in E:
++                        setitem(k, v)
+             for k in F:
+                 setitem(k, F[k])
+             return
+@@ -726,7 +725,7 @@ class ThresholdCounter:
+         """Get the top *n* keys and counts as tuples. If *n* is omitted,
+         returns all the pairs.
+         """
+-        if not n or n <= 0:
++        if n is not None and n <= 0:
+             return []
+         ret = sorted(self.iteritems(), key=lambda x: x[1], reverse=True)
+         if n is None or n >= len(ret):
+@@ -802,8 +801,8 @@ class ThresholdCounter:
+         to integer counts.
+         """
+         if iterable is not None:
+-            if callable(getattr(iterable, 'iteritems', None)):
+-                for key, count in iterable.iteritems():
++            if callable(getattr(iterable, 'items', None)):
++                for key, count in iterable.items():
+                     for i in range(count):
+                         self.add(key)
+             else:
+diff --git a/boltons/jsonutils.py b/boltons/jsonutils.py
+index f8f5a69..5df4aa2 100644
+--- a/boltons/jsonutils.py
++++ b/boltons/jsonutils.py
+@@ -58,8 +58,8 @@ def reverse_iter_lines(file_obj, blocksize=DEFAULT_BLOCKSIZE, preseek=True, enco
+         file_obj (file): An open file object. Note that
+             ``reverse_iter_lines`` mutably reads from the file and
+             other functions should not mutably interact with the file
+-            object after being passed. Files can be opened in bytes or
+-            text mode.
++            object during iteration. Files can be opened in bytes or
++            text mode. Seek before reusing a text stream after iteration.
+         blocksize (int): The block size to pass to
+           :meth:`file.read()`. Warning: keep this a fairly large
+           multiple of 2, defaults to 4096.
+@@ -69,21 +69,17 @@ def reverse_iter_lines(file_obj, blocksize=DEFAULT_BLOCKSIZE, preseek=True, enco
+             file cursor is already in position, either at the end of
+             the file or in the middle for relative reverse line
+             generation.
++        encoding (str): Text encoding used to decode lines. Defaults to the
++            file's encoding, or returns bytes when neither is specified.
+ 
+     """
+     # This function is a bit of a pain because it attempts to be byte/text agnostic
+-    try:
+-        encoding = encoding or file_obj.encoding
+-    except AttributeError:
+-        # BytesIO
+-        encoding = None
+-    else:
+-        encoding = 'utf-8'
++    encoding = encoding or getattr(file_obj, 'encoding', None)
+ 
+     # need orig_obj to keep alive otherwise __del__ on the TextWrapper will close the file
+     orig_obj = file_obj
+     try:
+-        file_obj = orig_obj.detach()
++        file_obj = orig_obj.buffer
+     except (AttributeError, io.UnsupportedOperation):
+         pass
+ 
+diff --git a/boltons/strutils.py b/boltons/strutils.py
+index 526e81c..74441c7 100644
+--- a/boltons/strutils.py
++++ b/boltons/strutils.py
+@@ -552,6 +552,7 @@ DEACCENT_MAP = DeaccenterDict(_BASE_DEACCENT_MAP)
+ 
+ _SIZE_SYMBOLS = ('B', 'K', 'M', 'G', 'T', 'P', 'E', 'Z', 'Y')
+ _SIZE_BOUNDS = [(1024 ** i, sym) for i, sym in enumerate(_SIZE_SYMBOLS)]
++_SIZE_BOUNDS.append((float('inf'), ''))
+ _SIZE_RANGES = list(zip(_SIZE_BOUNDS, _SIZE_BOUNDS[1:]))
+ 
+ 
+@@ -568,6 +569,8 @@ def bytes2human(nbytes, ndigits=0):
+     '0.00B'
+     >>> bytes2human(1024)
+     '1K'
++    >>> bytes2human(1024 ** 8)
++    '1Y'
+     """
+     abs_bytes = abs(nbytes)
+     for (size, symbol), (next_size, next_symbol) in _SIZE_RANGES:
+diff --git a/boltons/urlutils.py b/boltons/urlutils.py
+index ba93f5d..82f08ce 100644
+--- a/boltons/urlutils.py
++++ b/boltons/urlutils.py
+@@ -721,7 +721,7 @@ class URL:
+         """
+         parts = []
+         _add = parts.append
+-        if self.username and with_userinfo:
++        if with_userinfo and (self.username or self.password):
+             _add(quote_userinfo_part(self.username))
+             if self.password:
+                 _add(':')
+-- 
+2.53.0
+

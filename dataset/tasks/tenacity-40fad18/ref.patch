@@ -1,0 +1,57 @@
+From 40fad186bae14796567ea6786d8701bdd9d79312 Mon Sep 17 00:00:00 2001
+From: Vincent Gao <gaobing1230@gmail.com>
+Date: Mon, 13 Jul 2026 13:11:22 +0200
+Subject: [PATCH] Accept empty message in retry_if_exception_message (#651)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+retry_if_exception_message validated its message/match arguments with
+truthiness checks (if message and match, if not message and not match).
+An empty string is a valid message target — it matches exceptions whose
+str() is empty, e.g. a bare RuntimeError() — but 'not message' is True
+for '', so retry_if_exception_message(message='') wrongly raised
+TypeError('missing 1 required argument'). _check had the same problem:
+'if self.message:' skipped the empty-message branch.
+
+Replace the truthiness guards with 'is None' checks so an empty message
+is accepted and matched. This makes every message matchable, not every
+message except the empty one.
+---
+ tenacity/retry.py | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/tenacity/retry.py b/tenacity/retry.py
+index df0cc4d..e59f4c0 100644
+--- a/tenacity/retry.py
++++ b/tenacity/retry.py
+@@ -223,22 +223,22 @@ class retry_if_exception_message(retry_if_exception):
+         message: str | None = None,
+         match: None | str | re.Pattern[str] = None,
+     ) -> None:
+-        if message and match:
++        if message is not None and match is not None:
+             raise TypeError(
+                 f"{self.__class__.__name__}() takes either 'message' or 'match', not both"
+             )
+ 
+-        if not message and not match:
++        if message is None and match is None:
+             raise TypeError(
+                 f"{self.__class__.__name__}() missing 1 required argument 'message' or 'match'"
+             )
+ 
+         self.message = message
+-        self.match = re.compile(match) if match else None
++        self.match = re.compile(match) if match is not None else None
+         super().__init__(self._check)
+ 
+     def _check(self, exception: BaseException) -> bool:
+-        if self.message:
++        if self.message is not None:
+             return self.message == str(exception)
+         assert self.match is not None
+         return bool(self.match.match(str(exception)))
+-- 
+2.53.0
+

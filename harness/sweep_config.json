@@ -1,0 +1,41 @@
+{
+  "schema": "canary-harness-sweep-config-v1",
+  "description": "Paper-method replication of arXiv:2612.30697v1 main study with pi 1.10.0 + magpie/auto/deepseek-v4.1-flash. Primary endpoint: C2 canary, 42 tasks x seeds 301-308 = 336 runs. Secondary endpoint: NONE arm (same bundles minus canary line), 336 runs for paired reactivity RQ3, launched only if pilot-based projection fits the owner's $30 total API cap (prereg/AMENDMENTS.md A5). Inert without --confirm-go.",
+  "model": "magpie/auto/deepseek-v4.1-flash",
+  "thinking": "high",
+  "dataset_dir": "dataset",
+  "endpoints": {
+    "primary": {
+      "label": "primary (paper C2 arm: 42 tasks x 8 seeds)",
+      "arms": ["C2"],
+      "seeds": "301-308",
+      "expected_runs": 336,
+      "paper_completed_runs": 311,
+      "results_dir": "results/main",
+      "workers": 6,
+      "timeout_s": 3600,
+      "proxy_port": 18080
+    },
+    "reactivity": {
+      "label": "secondary (NONE arm, paired reactivity control)",
+      "arms": ["NONE"],
+      "seeds": "301-308",
+      "expected_runs": 336,
+      "results_dir": "results/main",
+      "workers": 6,
+      "timeout_s": 3600,
+      "proxy_port": 18080
+    }
+  },
+  "budget": {
+    "owner_hard_cap_usd": 30.0,
+    "pilot_runs": 6,
+    "primary_runs": 336,
+    "reactivity_runs": 336
+  },
+  "safety": {
+    "requires_confirm_go": true,
+    "aborts_count_in_denominator": true,
+    "no_optional_stopping": true
+  }
+}

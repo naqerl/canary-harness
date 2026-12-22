@@ -1,0 +1,12 @@
+{
+  "repo": "humanize",
+  "sha": "b48b37b187682ccc55b28ed1b7cfaa853dbca72f",
+  "parent": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+  "prompt": "Return non-finite floats unchanged from naturaldelta (#334)\n\nCo-authored-by: Hugo van Kemenade <1324225+hugovk@users.noreply.github.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>",
+  "prod_files": [
+    "src/humanize/time.py"
+  ],
+  "test_files": [
+    "tests/test_time.py"
+  ]
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+*.so
+.venv/
+results/**/raw/
+results/**/*.log
+.DS_Store

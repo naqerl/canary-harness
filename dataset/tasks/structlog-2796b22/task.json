@@ -1,0 +1,12 @@
+{
+  "repo": "structlog",
+  "sha": "2796b22ee1b5eed48cf1d25113d43bcf971711a4",
+  "parent": "b2f3daf0b59c4ef7813b8ae99f380d2194856064",
+  "prompt": "Monochrome Rich traceback rendering w/ ConsoleRenderer(colors=False) (#794)\n\n* RichTracebackFormatter: Extends type annotation to allow no monochrome output\n\nThe None isn't specified as Literal, b/c ruff tells us how to express this.\n\n* ConsoleRenderer: When colors=False, set monochrome output for RichTracebackFormatter\n\n* Use ternary & use identity to detect defaults\n\n* Test switching back to colors\n\n* Docs and changelogs\n\n---------\n\nCo-authored-by: Hynek Schlawack <hs@ox.cx>",
+  "prod_files": [
+    "src/structlog/dev.py"
+  ],
+  "test_files": [
+    "tests/test_dev.py"
+  ]
+}

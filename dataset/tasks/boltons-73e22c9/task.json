@@ -1,0 +1,12 @@
+{
+  "repo": "boltons",
+  "sha": "73e22c90de25aaae3e6aed57f7438ffe57349339",
+  "parent": "3913220988e1e7c80620796fdcb4f74eb598d179",
+  "prompt": "statsutils: finish Pearson zero-denominator review and regression coverage\n\nFollow the maintainer review on #434: c0 == 0 selects Type I for negative c2, otherwise Type VI. Existing Normal and Gamma branches retain precedence. Note that rounded precision widens the Type V boundary.\n\nDelete the dead random _test_pearson helper and replace broad type-membership assertions with concrete Type IV, V, and VI samples. Add exact-moment boundary coverage that fails with ZeroDivisionError before this fix and passes afterward.\n\nReview: https://github.com/mahmoud/boltons/pull/434",
+  "prod_files": [
+    "boltons/statsutils.py"
+  ],
+  "test_files": [
+    "tests/test_statsutils.py"
+  ]
+}

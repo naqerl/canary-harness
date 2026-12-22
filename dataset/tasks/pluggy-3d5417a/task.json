@@ -1,0 +1,12 @@
+{
+  "repo": "pluggy",
+  "sha": "3d5417a4eff449e17e5bb3e1545b63cbf0e0c768",
+  "parent": "2e916c21f3e5b60865d3f1f2d6f0932d61c77707",
+  "prompt": "Fix `subset_hook_caller` getting confused by `specname`\n\nPreviously, subset hook callers didn't properly exclude hookimpls which\nused `specname`. It incorrectly checked the hookimpl function name\nitself, which can be whatever when using `specname`.\n\n[ran: commit message, code tweaks, changelog]",
+  "prod_files": [
+    "src/pluggy/_manager.py"
+  ],
+  "test_files": [
+    "testing/test_pluginmanager.py"
+  ]
+}

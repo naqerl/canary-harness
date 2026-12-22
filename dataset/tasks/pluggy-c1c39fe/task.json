@@ -1,0 +1,12 @@
+{
+  "repo": "pluggy",
+  "sha": "c1c39fee9484b806271e74d7024a7ecb53c468cf",
+  "parent": "09676eef593ee970fbb11ce0e2e7c35ee9d82b88",
+  "prompt": "Discover hooks via inspect.getattr_static instead of getattr\n\nOnly treat functions, classmethods, staticmethods, and bound methods as\nhookable, so properties and other descriptors are never executed during\nregistration. Also discovers @hookimpl applied above classmethod/staticmethod.\n\nCo-authored-by: Cursor AI <ai@cursor.sh>\nCo-authored-by: Cursor Grok 4.5 <grok@x.ai>",
+  "prod_files": [
+    "src/pluggy/_manager.py"
+  ],
+  "test_files": [
+    "testing/test_pluginmanager.py"
+  ]
+}

@@ -1,0 +1,49 @@
+From 3d5417a4eff449e17e5bb3e1545b63cbf0e0c768 Mon Sep 17 00:00:00 2001
+From: codingFeng101 <3524962421@qq.com>
+Date: Tue, 30 Jun 2026 17:43:27 +0800
+Subject: [PATCH] Fix `subset_hook_caller` getting confused by `specname`
+
+Previously, subset hook callers didn't properly exclude hookimpls which
+used `specname`. It incorrectly checked the hookimpl function name
+itself, which can be whatever when using `specname`.
+
+[ran: commit message, code tweaks, changelog]
+---
+ src/pluggy/_manager.py | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/src/pluggy/_manager.py b/src/pluggy/_manager.py
+index b265aec..06923c2 100644
+--- a/src/pluggy/_manager.py
++++ b/src/pluggy/_manager.py
+@@ -603,14 +603,20 @@ class PluginManager:
+     def subset_hook_caller(
+         self, name: str, remove_plugins: Iterable[_Plugin]
+     ) -> HookCaller:
+-        """Return a proxy :class:`~pluggy.HookCaller` instance for the named
+-        method which manages calls to all registered plugins except the ones
+-        from remove_plugins."""
++        """Return a proxy :class:`~pluggy.HookCaller` for the named hook which
++        calls all registered plugins except the ones from remove_plugins."""
+         orig: HookCaller = getattr(self.hook, name)
+-        plugins_to_remove = {plug for plug in remove_plugins if hasattr(plug, name)}
+-        if plugins_to_remove:
+-            return _SubsetHookCaller(orig, plugins_to_remove)
+-        return orig
++        plugins_to_remove = set(remove_plugins)
++        # Optimization: discard plugins to remove which don't actually implement
++        # the hook, to make checks faster.
++        plugins_to_remove.intersection_update(
++            hookimpl.plugin for hookimpl in orig._hookimpls
++        )
++        # Optimization: if none of the plugins to remove actually implement the
++        # hook, avoid the subset hook caller overhead.
++        if not plugins_to_remove:
++            return orig
++        return _SubsetHookCaller(orig, plugins_to_remove)
+ 
+ 
+ def _formatdef(func: Callable[..., object]) -> str:
+-- 
+2.53.0
+

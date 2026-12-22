@@ -1,0 +1,35 @@
+From b48b37b187682ccc55b28ed1b7cfaa853dbca72f Mon Sep 17 00:00:00 2001
+From: uttam12331 <159913047+uttam12331@users.noreply.github.com>
+Date: Sat, 29 Aug 2026 22:57:04 +0530
+Subject: [PATCH] Return non-finite floats unchanged from naturaldelta (#334)
+
+Co-authored-by: Hugo van Kemenade <1324225+hugovk@users.noreply.github.com>
+Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>
+---
+ src/humanize/time.py | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index 4a07d52..975cc03 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -153,6 +153,16 @@ def naturaldelta(
+             delta = dt.timedelta(seconds=value)
+         except (ValueError, TypeError):
+             return str(value)
++        except OverflowError:
++            # `int(value)` raises OverflowError for non-finite floats (inf/-inf),
++            # which, like NaN, are returned unchanged. A too-large *finite* value
++            # (whose OverflowError comes from `timedelta`) is still raised, per
++            # the documented `OverflowError` contract.
++            import math
++
++            if not math.isfinite(value):
++                return str(value)
++            raise
+ 
+     use_months = months
+ 
+-- 
+2.53.0
+

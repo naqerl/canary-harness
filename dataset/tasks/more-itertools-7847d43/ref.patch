@@ -1,0 +1,41 @@
+From 7847d4324a581da8d0919734a8e50b2a6573b780 Mon Sep 17 00:00:00 2001
+From: Onkesh Bansal <onkesh2022@gmail.com>
+Date: Thu, 3 Sep 2026 11:22:05 -0400
+Subject: [PATCH] Don't mask TypeError raised while iterating in value_chain
+
+value_chain used `yield from value` inside a `try/except TypeError`
+guard. Because `yield from` consumes lazily, the guard stayed active
+for the whole consumption rather than only classifying the argument,
+so a TypeError raised from inside the argument was swallowed and the
+partially-consumed object was emitted after the items it had already
+produced:
+
+    >>> list(value_chain(map(len, ['ab', 'cde', 5])))
+    [2, 3, <map object at 0x...>]
+
+Classify the argument with iter() and consume it outside the guard.
+Arguments that cannot be iterated at all are still emitted as-is.
+---
+ more_itertools/more.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 2229563..eec094f 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -4414,9 +4414,11 @@ def value_chain(*args):
+             yield value
+             continue
+         try:
+-            yield from value
++            it = iter(value)
+         except TypeError:
+             yield value
++        else:
++            yield from it
+ 
+ 
+ def product_index(element, *iterables, repeat=1):
+-- 
+2.53.0
+

@@ -1,0 +1,14 @@
+{
+  "repo": "pluggy",
+  "sha": "53eeddf56e09fede281ac5f3cd6a6b5a83e1799a",
+  "parent": "cba86adc815a68a09f2765e70ed0cca305cc6ce2",
+  "prompt": "Add list_plugin_distributions() for direct importlib.metadata access\n\nMove legacy DistFacade and setuptools compat code to _compat module.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nCo-authored-by: Cursor <cursoragent@cursor.com>",
+  "prod_files": [
+    "src/pluggy/_compat.py",
+    "src/pluggy/_manager.py"
+  ],
+  "test_files": [
+    "testing/test_details.py",
+    "testing/test_pluginmanager.py"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "repo": "humanize",
+  "sha": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+  "parent": "c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b",
+  "prompt": "Carry `metric()` to the next SI prefix when rounding reaches 1000 (#328)\n\nCo-authored-by: Hugo van Kemenade <1324225+hugovk@users.noreply.github.com>",
+  "prod_files": [
+    "src/humanize/number.py"
+  ],
+  "test_files": [
+    "tests/test_number.py"
+  ]
+}

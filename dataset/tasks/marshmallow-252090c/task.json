@@ -1,0 +1,12 @@
+{
+  "repo": "marshmallow",
+  "sha": "252090c7c707166cf4fcfcdc73eb4376b7bbc4b7",
+  "parent": "65374df0c31cdc45acc4435741779298201306a2",
+  "prompt": "Fix nested partial to use attr_name instead of data_key for prefix (#2903)\n\n* Fix nested partial to use attr_name instead of data_key\n\nWhen building dot-delimited sub_partial for nested schemas, the prefix\nwas computed from field_name (which is data_key when set) instead of\nattr_name. Since users specify partial fields using attribute names like\npartial=(\"nested_field.child\",), the prefix needs to match attr_name.\n\nWhen data_key differs from attr_name, the prefix mismatch caused the\nnested partial list to always be empty, so the nested schema never\nreceived the partial option and required fields raised unexpected\nvalidation errors.\n\n* Add test for nested partial with data_key using attr_name prefix\n\n* Update authors and changelog\n\n---------\n\nCo-authored-by: Jared Deckard <jared@shademaps.com>\nCo-authored-by: Steven Loria <git@stevenloria.com>",
+  "prod_files": [
+    "src/marshmallow/schema.py"
+  ],
+  "test_files": [
+    "tests/test_deserialization.py"
+  ]
+}

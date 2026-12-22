@@ -1,0 +1,12 @@
+{
+  "repo": "more-itertools",
+  "sha": "def2dabea858b6ecb84ee0c52e6e07929f2c409c",
+  "parent": "9ed3dbb0ae527230cd156d91d0af305478558fba",
+  "prompt": "Fix one()/only() dropping a falsy user-supplied exception\n\n`one(it, too_long=exc)` and `only(it, too_long=exc)` used\n`raise too_long or ValueError(msg)`, so a `too_long`/`too_short` whose\ninstances are falsy (e.g. an Exception subclass overriding `__bool__`)\nwas discarded and the default `ValueError` raised instead.\n\nSwitch to explicit `is not None` checks, and only build the default\nmessage when no custom exception is supplied so a faulty `__repr__` on\nthe iterable's items can't shadow the requested exception.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>",
+  "prod_files": [
+    "more_itertools/more.py"
+  ],
+  "test_files": [
+    "tests/test_more.py"
+  ]
+}

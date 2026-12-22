@@ -1,0 +1,46 @@
+From 252090c7c707166cf4fcfcdc73eb4376b7bbc4b7 Mon Sep 17 00:00:00 2001
+From: Kadir Can Ozden <101993364+bysiber@users.noreply.github.com>
+Date: Thu, 26 Mar 2026 01:27:12 +0300
+Subject: [PATCH] Fix nested partial to use attr_name instead of data_key for
+ prefix (#2903)
+
+* Fix nested partial to use attr_name instead of data_key
+
+When building dot-delimited sub_partial for nested schemas, the prefix
+was computed from field_name (which is data_key when set) instead of
+attr_name. Since users specify partial fields using attribute names like
+partial=("nested_field.child",), the prefix needs to match attr_name.
+
+When data_key differs from attr_name, the prefix mismatch caused the
+nested partial list to always be empty, so the nested schema never
+received the partial option and required fields raised unexpected
+validation errors.
+
+* Add test for nested partial with data_key using attr_name prefix
+
+* Update authors and changelog
+
+---------
+
+Co-authored-by: Jared Deckard <jared@shademaps.com>
+Co-authored-by: Steven Loria <git@stevenloria.com>
+---
+ src/marshmallow/schema.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/marshmallow/schema.py b/src/marshmallow/schema.py
+index d4a853b2..4288f050 100644
+--- a/src/marshmallow/schema.py
++++ b/src/marshmallow/schema.py
+@@ -654,7 +654,7 @@ class Schema(metaclass=SchemaMeta):
+                 d_kwargs = {}
+                 # Allow partial loading of nested schemas.
+                 if partial_is_collection:
+-                    prefix = field_name + "."
++                    prefix = attr_name + "."
+                     len_prefix = len(prefix)
+                     sub_partial = [
+                         f[len_prefix:] for f in partial if f.startswith(prefix)
+-- 
+2.53.0
+

@@ -1,0 +1,18 @@
+{
+  "repo": "pyjwt",
+  "sha": "95791b1759b8aa4f2203575d344d5c78564cdc81",
+  "parent": "dcc27a9d3182a2349c30b160758785c6ce7a6508",
+  "prompt": "Bundle security fixes and hardening into 2.13.0\n\nSecurity:\n- `HMACAlgorithm.prepare_key` rejects JWK JSON documents passed as raw\n  HMAC secrets to close an algorithm-confusion gap not covered by the\n  existing PEM/SSH guard. Reported by @aradona91 in GHSA-xgmm-8j9v-c9wx.\n- Bind the JWT header `alg` to `PyJWK.algorithm_name` during verification\n  so the caller's `algorithms` allow-list cannot be bypassed when decoding\n  with a `PyJWK` / `PyJWKClient` key. Reported by @sushi-gif in\n  GHSA-jq35-7prp-9v3f.\n- Skip the unconditional base64 decode of the compact-form payload\n  segment when `b64=false` is set, and require that segment to be empty\n  (RFC 7515 Appendix F detached form). Closes an unauthenticated DoS\n  amplifier. Reported by @thesmartshadow in GHSA-w7vc-732c-9m39.\n- `PyJWKClient` rejects any URI whose scheme is not `http` or `https` so\n  attacker-influenced URIs cannot read local files or reach unintended\n  schemes via urllib's default `file://` / `ftp://` / `data:` handlers.\n  Reported by @KEIJOT in GHSA-993g-76c3-p5m4.\n- Preserve the cached JWK Set on fetch errors in `PyJWKClient.fetch_data`.\n  The previous `finally`-block `put(None)` pattern cleared the cache on\n  any transient outage. Reported by @eddieran in GHSA-fhv5-28vv-h8m8.\n\nFixes:\n- Reject empty HMAC keys outright in `HMACAlgorithm.prepare_key` with\n  `InvalidKeyError` instead of accepting them with only a warning.\n  Hardening prompted by reports from @SnailSploit and @spartan8806.\n- Forward per-call `options` (including `enforce_minimum_key_length`)\n  from `PyJWT.decode` through to `PyJWS._verify_signature`. Thanks to\n  @WLUB.\n- RFC 7797 \u00a73 compliance for `b64=false`: encoder auto-adds `\"b64\"` to\n  `crit`; decoder rejects tokens that set `b64=false` without listing\n  it in `crit`. Thanks to @MachineLearning-Nerd.",
+  "prod_files": [
+    "jwt/__init__.py",
+    "jwt/algorithms.py",
+    "jwt/api_jws.py",
+    "jwt/api_jwt.py",
+    "jwt/jwks_client.py"
+  ],
+  "test_files": [
+    "tests/test_algorithms.py",
+    "tests/test_api_jws.py",
+    "tests/test_jwks_client.py"
+  ]
+}
