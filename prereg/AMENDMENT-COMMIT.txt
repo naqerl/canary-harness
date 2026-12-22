@@ -1,0 +1,3 @@
+amendment_commit=1befcd40114fc94436edc12febf0e7a76b27a960
+amendment_sha256=bcdfa7908f552bc977356a3ee91c51cc1120f3ea7f324e35400ff2ae3c6d742d
+frozen_at=2026-12-22T11:59:19Z
