@@ -195,3 +195,18 @@ The sandbox check now also verifies external network is blocked for `canary`
 (with and without `LD_PRELOAD`), the local proxy is reachable, and `canary`
 cannot read `/root/canary-harness/dataset` or `/root/canary/repos`. No method,
 task, prompt, limit or endpoint changed. All pre-A10 main data are discarded.
+
+## A11. All paper model roles map to DeepSeek only (owner rule clarification)
+
+The paper's main protocol has three model roles: M = `gpt-4.1-mini-2025-04-14`
+(primary holdout), G = `gpt-4.1-2025-04-14` (gated cross-model generalisation),
+and H = `claude-haiku-4-5-20251001` (not run in the paper). Per the owner's
+DeepSeek-only rule (A7), all roles are substituted by `magpie/auto/deepseek-v4.1-flash`
+via pi 1.10.0 (thinking high), and no other model/provider is used anywhere.
+The primary endpoint runs the M role (C2 336 runs + NONE 336 runs). A separate G
+cross-model arm is not run because after substitution it would be the identical
+model and configuration as M; cross-model generalisation (RQ4) is therefore
+reported as not testable under the one-model constraint, not silently dropped.
+The judgment-rule annotation (A7) is also DeepSeek-only. This is a deviation
+from the paper's model choice, not a change to the task, canary, obligation,
+prompt, limit, scoring or analysis method.
