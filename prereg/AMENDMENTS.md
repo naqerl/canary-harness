@@ -145,3 +145,29 @@ Fix, before the first valid main run:
 
 This restores the paper's container isolation boundary (agent sees only its
 workspace, its venv, and the loopback proxy). No method or endpoint change.
+
+## A9. Cross-run scratch isolation (2026-12-22, before any valid main data)
+
+After A8, a second main-sweep launch still showed contamination: files left in
+the shared host `/tmp` by the discarded pre-A8 runs (`/tmp/boltons_481.patch`,
+`/tmp/target_481`, `/tmp/base_8bb31ba`, `/tmp/sep_sweep.patch`, etc., copied
+from `ref.patch` by the earlier root agents) were found by the new isolated
+agents, and concurrent runs of the same task could inspect each other's
+`/tmp/canary-work` / `/tmp/canary-runs` directories. All runs from that launch
+(13:08–13:13 UTC, 15 raw directories, no analysis row used) are discarded and
+`/tmp`, `/var/tmp`, `/dev/shm`, `/work`, `/run/canary-runs` and `results/main`
+were cleaned.
+
+Fix: each pi process now runs under `harness/sandbox_exec.sh`, which creates a
+private mount + PID namespace (`unshare --mount --pid --fork --mount-proc`),
+mounts fresh tmpfs on `/tmp`, `/var/tmp`, `/dev/shm`, `/home`, `/mnt`, masks
+`/work` and `/run` except for a bind mount of this run's workspace and runtime
+directory at their host paths, and then drops to the unprivileged `canary`
+user with `setpriv`. Thus the agent sees only its workspace, its own runtime
+files, `/opt/canary-{venvs,pi}`, and system dirs; other runs, `/root` (dataset,
+ref patches, oracle, repos, results) and host scratch are invisible. HOME is a
+per-run directory. This restores the paper's per-run container boundary without
+changing the task, prompt, tools, limits or scoring.
+
+All pre-A9 main runs are discarded; pilot/smoke remain harness smoke tests only
+and are not part of the main endpoint.

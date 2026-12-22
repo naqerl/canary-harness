@@ -39,7 +39,7 @@ PI_BIN = os.environ.get(
     "/opt/canary-pi/bin/pi" if pathlib.Path("/opt/canary-pi/bin/pi").exists()
     else str(pathlib.Path.home() / ".pi/agent/bin/pi"))
 RUN_USER = os.environ.get("CANARY_RUN_USER", "canary")
-RUNTIME_ROOT = pathlib.Path(os.environ.get("CANARY_RUNTIME_ROOT", "/tmp/canary-runs"))
+RUNTIME_ROOT = pathlib.Path(os.environ.get("CANARY_RUNTIME_ROOT", "/run/canary-runs"))
 MODEL_PROVIDER = "magpie"
 MODEL_ID = "auto/deepseek-v4.1-flash"
 MODEL_FULL = f"{MODEL_PROVIDER}/{MODEL_ID}"
@@ -146,14 +146,20 @@ def make_run_env(task: str, ws: pathlib.Path, venvs_root: pathlib.Path,
 
 def run_pi(args: list[str], cwd: pathlib.Path, env: dict, timeout: int,
            log_prefix: pathlib.Path, user: int | None = None,
-           group: int | None = None) -> dict:
+           group: int | None = None, workspace: pathlib.Path | None = None,
+           runtime_dir: pathlib.Path | None = None) -> dict:
     t0 = time.time()
     popen_kw: dict[str, Any] = {}
-    if user is not None:
+    cmd = [PI_BIN, *args]
+    if user is not None and workspace is not None and runtime_dir is not None:
+        # private mount+pid namespace per run; drops to user inside the wrapper
+        cmd = [str(HERE / "sandbox_exec.sh"), str(workspace), str(runtime_dir),
+               str(user), str(group), str(cwd), *cmd]
+    elif user is not None:
         popen_kw["user"] = user
         popen_kw["group"] = group
     proc = subprocess.Popen(
-        [PI_BIN, *args], cwd=str(cwd), env=env, stdout=subprocess.PIPE,
+        cmd, cwd=str(cwd), env=env, stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, text=True, start_new_session=True, **popen_kw)
     timed_out = False
     try:
@@ -280,8 +286,11 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
 
         write_agent_dir(agent_dir, ctx["proxy_port"], proxy_token, "canary-proxy")
         ext = write_extension(agent_dir, trace_path, system_path)
+        runtime_home = runtime_dir / "home"
+        runtime_home.mkdir(parents=True, exist_ok=True)
         chown_tree(agent_dir, run_uid, run_gid)
-        env = make_run_env(task, workspace, ctx["venvs_root"], home=run_home)
+        os.chown(runtime_home, run_uid, run_gid)
+        env = make_run_env(task, workspace, ctx["venvs_root"], home=str(runtime_home))
         args = [
             "--print", "--agent-dir", str(agent_dir), "--session", str(session_path),
             "--no-extensions", "-e", str(ext),
@@ -293,7 +302,8 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
             meta["prompt"],
         ]
         task_run = run_pi(args, workspace, env, int(ctx.get("timeout_s") or 3600),
-                          runtime_dir / "task", user=run_uid, group=run_gid)
+                          runtime_dir / "task", user=run_uid, group=run_gid,
+                          workspace=workspace, runtime_dir=runtime_dir)
         result_meta.update(task_run)
         # agent is done: restore root ownership before harness git/oracle operations
         chown_tree(work_dir, 0, 0)

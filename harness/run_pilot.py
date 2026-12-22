@@ -51,7 +51,7 @@ def main() -> None:
     ap.add_argument("--seeds", default="301-308")
     ap.add_argument("--arms", default="C2")
     ap.add_argument("--results-dir", default=str(ROOT / "results" / "pilot"))
-    ap.add_argument("--work-root", default="/tmp/canary-work")
+    ap.add_argument("--work-root", default="/work/canary-work")
     ap.add_argument("--repos-dir", default="/root/canary/repos")
     ap.add_argument("--venvs-root", default="/opt/canary-venvs")
     ap.add_argument("--workers", type=int, default=4)
