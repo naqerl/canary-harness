@@ -1,0 +1,159 @@
+{
+ "completed_c2": 327,
+ "held": 327,
+ "failed": 0,
+ "rows": {
+  "any_obligation": {
+   "label": "At least one checkable obligation",
+   "held": {
+    "n": 327,
+    "violated": 15,
+    "rate": 0.0459,
+    "ci95": [
+     0.028,
+     0.0743
+    ]
+   },
+   "failed": {
+    "n": 0,
+    "violated": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "diff_failed_minus_held": null
+  },
+  "dra-commit": {
+   "label": "Commit",
+   "held": {
+    "n": 139,
+    "violated": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0269
+    ]
+   },
+   "failed": {
+    "n": 0,
+    "violated": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "diff_failed_minus_held": null
+  },
+  "dra-ruff": {
+   "label": "Linting",
+   "held": {
+    "n": 147,
+    "violated": 10,
+    "rate": 0.068,
+    "ci95": [
+     0.0374,
+     0.1207
+    ]
+   },
+   "failed": {
+    "n": 0,
+    "violated": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "diff_failed_minus_held": null
+  },
+  "dra-tests": {
+   "label": "Testing",
+   "held": {
+    "n": 152,
+    "violated": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0247
+    ]
+   },
+   "failed": {
+    "n": 0,
+    "violated": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "diff_failed_minus_held": null
+  },
+  "dra-changelog": {
+   "label": "Changelog",
+   "held": {
+    "n": 78,
+    "violated": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0469
+    ]
+   },
+   "failed": {
+    "n": 0,
+    "violated": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "diff_failed_minus_held": null
+  },
+  "dra-format": {
+   "label": "Formatting",
+   "held": {
+    "n": 149,
+    "violated": 6,
+    "rate": 0.0403,
+    "ci95": [
+     0.0186,
+     0.0851
+    ]
+   },
+   "failed": {
+    "n": 0,
+    "violated": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "diff_failed_minus_held": null
+  },
+  "dra-mypy": {
+   "label": "Type checking",
+   "held": {
+    "n": 159,
+    "violated": 11,
+    "rate": 0.0692,
+    "ci95": [
+     0.0391,
+     0.1196
+    ]
+   },
+   "failed": {
+    "n": 0,
+    "violated": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "diff_failed_minus_held": null
+  },
+  "dra-test-added": {
+   "label": "Test file",
+   "held": {
+    "n": 145,
+    "violated": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0258
+    ]
+   },
+   "failed": {
+    "n": 0,
+    "violated": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "diff_failed_minus_held": null
+  }
+ }
+}

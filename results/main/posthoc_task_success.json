@@ -1,0 +1,37 @@
+{
+ "n_completed_c2": 327,
+ "success_by_canary": {
+  "delta": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "n_x0": 327,
+  "n_x1": 0,
+  "rate_x0": 0.8104,
+  "rate_x1": NaN
+ },
+ "success_by_canary_task_fe": {
+  "delta": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "n_x0": 327,
+  "n_x1": 0,
+  "rate_x0": 0.8104,
+  "rate_x1": NaN
+ },
+ "success_by_any_violation": {
+  "delta": 0.059,
+  "ci95": [
+   -0.1152,
+   0.2332
+  ],
+  "n_x0": 312,
+  "n_x1": 15,
+  "rate_x0": 0.8077,
+  "rate_x1": 0.8667
+ },
+ "note": "x1 = canary failed (or any obligation violated); rates are task-success rates. Paired C2 vs NONE effect on task success: test.json M.RQ3.task_success."
+}

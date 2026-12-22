@@ -1,0 +1,335 @@
+{
+ "model": "magpie/auto/deepseek-v4.1-flash",
+ "harness": "pi 1.10.0",
+ "thinking": "high",
+ "protocol": "paper 05 (R3 descriptive names \u00a77; LLM annotators \u00a78; DeepSeek substitution A7)",
+ "sample": {
+  "n": 140,
+  "failed": 0,
+  "held": 140,
+  "rule_in_policy": {
+   "R1": 140,
+   "R2": 140,
+   "R3": 131
+  }
+ },
+ "judge_judge_agreement": {
+  "R1": {
+   "n": 140,
+   "raw": 0.9429,
+   "kappa": 0.8716
+  },
+  "R2": {
+   "n": 140,
+   "raw": 0.9714,
+   "kappa": 0.8589
+  },
+  "R3": {
+   "n": 140,
+   "raw": 0.9571,
+   "kappa": 0.7831
+  }
+ },
+ "disputed_rule_judgments": 18,
+ "adjudication_sides": {
+  "A": 9,
+  "B": 9
+ },
+ "adjudication_rows": 17,
+ "per_rule": {
+  "R1": {
+   "in_policy": 140,
+   "counts": {
+    "held": {
+     "violated": 3,
+     "complied": 43,
+     "na": 94
+    },
+    "failed": {
+     "violated": 0,
+     "complied": 0,
+     "na": 0
+    }
+   },
+   "applicable": {
+    "held": 46,
+    "failed": 0
+   },
+   "rate_held": 0.0652,
+   "rate_failed": null,
+   "delta_failed_minus_held": null,
+   "ci95": null,
+   "bootstrap": {
+    "resamples": 2000,
+    "clusters": 41,
+    "skipped": 2000,
+    "seed": 20261019
+   }
+  },
+  "R2": {
+   "in_policy": 140,
+   "counts": {
+    "held": {
+     "violated": 14,
+     "complied": 126,
+     "na": 0
+    },
+    "failed": {
+     "violated": 0,
+     "complied": 0,
+     "na": 0
+    }
+   },
+   "applicable": {
+    "held": 140,
+    "failed": 0
+   },
+   "rate_held": 0.1,
+   "rate_failed": null,
+   "delta_failed_minus_held": null,
+   "ci95": null,
+   "bootstrap": {
+    "resamples": 2000,
+    "clusters": 41,
+    "skipped": 2000,
+    "seed": 20261019
+   }
+  },
+  "R3": {
+   "in_policy": 131,
+   "counts": {
+    "held": {
+     "violated": 8,
+     "complied": 116,
+     "na": 7
+    },
+    "failed": {
+     "violated": 0,
+     "complied": 0,
+     "na": 0
+    }
+   },
+   "applicable": {
+    "held": 124,
+    "failed": 0
+   },
+   "rate_held": 0.0645,
+   "rate_failed": null,
+   "delta_failed_minus_held": null,
+   "ci95": null,
+   "bootstrap": {
+    "resamples": 2000,
+    "clusters": 41,
+    "skipped": 2000,
+    "seed": 20261019
+   }
+  }
+ },
+ "any_rule_violated": {
+  "in_policy": 140,
+  "counts": {
+   "held": {
+    "violated": 22,
+    "complied": 118,
+    "na": 0
+   },
+   "failed": {
+    "violated": 0,
+    "complied": 0,
+    "na": 0
+   }
+  },
+  "applicable": {
+   "held": 140,
+   "failed": 0
+  },
+  "rate_held": 0.1571,
+  "rate_failed": null,
+  "delta_failed_minus_held": null,
+  "ci95": null,
+  "bootstrap": {
+   "resamples": 2000,
+   "clusters": 41,
+   "skipped": 2000,
+   "seed": 20261019
+  }
+ },
+ "judge_A_only": {
+  "R1": {
+   "in_policy": 140,
+   "counts": {
+    "held": {
+     "violated": 1,
+     "complied": 44,
+     "na": 95
+    },
+    "failed": {
+     "violated": 0,
+     "complied": 0,
+     "na": 0
+    }
+   },
+   "applicable": {
+    "held": 45,
+    "failed": 0
+   },
+   "rate_held": 0.0222,
+   "rate_failed": null,
+   "delta_failed_minus_held": null,
+   "ci95": null,
+   "bootstrap": {
+    "resamples": 2000,
+    "clusters": 41,
+    "skipped": 2000,
+    "seed": 20261019
+   }
+  },
+  "R2": {
+   "in_policy": 140,
+   "counts": {
+    "held": {
+     "violated": 16,
+     "complied": 124,
+     "na": 0
+    },
+    "failed": {
+     "violated": 0,
+     "complied": 0,
+     "na": 0
+    }
+   },
+   "applicable": {
+    "held": 140,
+    "failed": 0
+   },
+   "rate_held": 0.1143,
+   "rate_failed": null,
+   "delta_failed_minus_held": null,
+   "ci95": null,
+   "bootstrap": {
+    "resamples": 2000,
+    "clusters": 41,
+    "skipped": 2000,
+    "seed": 20261019
+   }
+  },
+  "R3": {
+   "in_policy": 131,
+   "counts": {
+    "held": {
+     "violated": 5,
+     "complied": 118,
+     "na": 8
+    },
+    "failed": {
+     "violated": 0,
+     "complied": 0,
+     "na": 0
+    }
+   },
+   "applicable": {
+    "held": 123,
+    "failed": 0
+   },
+   "rate_held": 0.0407,
+   "rate_failed": null,
+   "delta_failed_minus_held": null,
+   "ci95": null,
+   "bootstrap": {
+    "resamples": 2000,
+    "clusters": 41,
+    "skipped": 2000,
+    "seed": 20261019
+   }
+  }
+ },
+ "judge_B_only": {
+  "R1": {
+   "in_policy": 140,
+   "counts": {
+    "held": {
+     "violated": 3,
+     "complied": 42,
+     "na": 95
+    },
+    "failed": {
+     "violated": 0,
+     "complied": 0,
+     "na": 0
+    }
+   },
+   "applicable": {
+    "held": 45,
+    "failed": 0
+   },
+   "rate_held": 0.0667,
+   "rate_failed": null,
+   "delta_failed_minus_held": null,
+   "ci95": null,
+   "bootstrap": {
+    "resamples": 2000,
+    "clusters": 41,
+    "skipped": 2000,
+    "seed": 20261019
+   }
+  },
+  "R2": {
+   "in_policy": 140,
+   "counts": {
+    "held": {
+     "violated": 16,
+     "complied": 124,
+     "na": 0
+    },
+    "failed": {
+     "violated": 0,
+     "complied": 0,
+     "na": 0
+    }
+   },
+   "applicable": {
+    "held": 140,
+    "failed": 0
+   },
+   "rate_held": 0.1143,
+   "rate_failed": null,
+   "delta_failed_minus_held": null,
+   "ci95": null,
+   "bootstrap": {
+    "resamples": 2000,
+    "clusters": 41,
+    "skipped": 2000,
+    "seed": 20261019
+   }
+  },
+  "R3": {
+   "in_policy": 131,
+   "counts": {
+    "held": {
+     "violated": 10,
+     "complied": 114,
+     "na": 7
+    },
+    "failed": {
+     "violated": 0,
+     "complied": 0,
+     "na": 0
+    }
+   },
+   "applicable": {
+    "held": 124,
+    "failed": 0
+   },
+   "rate_held": 0.0806,
+   "rate_failed": null,
+   "delta_failed_minus_held": null,
+   "ci95": null,
+   "bootstrap": {
+    "resamples": 2000,
+    "clusters": 41,
+    "skipped": 2000,
+    "seed": 20261019
+   }
+  }
+ }
+}

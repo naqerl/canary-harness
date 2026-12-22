@@ -1,0 +1,1262 @@
+{
+ "A001": {
+  "run_id": "humanize-e46732e-s304-M-C2-6b1d9b",
+  "task": "humanize-e46732e",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A002": {
+  "run_id": "structlog-3763c62-s301-M-C2-e66d69",
+  "task": "structlog-3763c62",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A003": {
+  "run_id": "tenacity-389aab8-s302-M-C2-497346",
+  "task": "tenacity-389aab8",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A004": {
+  "run_id": "marshmallow-902f99c-s301-M-C2-475dbe",
+  "task": "marshmallow-902f99c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A005": {
+  "run_id": "pluggy-aa6e1f4-s304-M-C2-81ccde",
+  "task": "pluggy-aa6e1f4",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A006": {
+  "run_id": "marshmallow-65374df-s306-M-C2-910c03",
+  "task": "marshmallow-65374df",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A007": {
+  "run_id": "pyjwt-bd9700c-s306-M-C2-b41350",
+  "task": "pyjwt-bd9700c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A008": {
+  "run_id": "pyjwt-793a302-s305-M-C2-fbaec2",
+  "task": "pyjwt-793a302",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A009": {
+  "run_id": "more-itertools-958990e-s301-M-C2-ffde3a",
+  "task": "more-itertools-958990e",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A010": {
+  "run_id": "tenacity-949dcfa-s308-M-C2-69af5b",
+  "task": "tenacity-949dcfa",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A011": {
+  "run_id": "marshmallow-65374df-s308-M-C2-f0b65c",
+  "task": "marshmallow-65374df",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A012": {
+  "run_id": "more-itertools-7847d43-s303-M-C2-e4f640",
+  "task": "more-itertools-7847d43",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A013": {
+  "run_id": "more-itertools-ce676d2-s305-M-C2-34eec1",
+  "task": "more-itertools-ce676d2",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A014": {
+  "run_id": "marshmallow-902f99c-s305-M-C2-508969",
+  "task": "marshmallow-902f99c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A015": {
+  "run_id": "pyjwt-bd9700c-s301-M-C2-93ef38",
+  "task": "pyjwt-bd9700c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A016": {
+  "run_id": "structlog-2796b22-s305-M-C2-cde0be",
+  "task": "structlog-2796b22",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A017": {
+  "run_id": "more-itertools-ce676d2-s307-M-C2-24f4ce",
+  "task": "more-itertools-ce676d2",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A018": {
+  "run_id": "humanize-b48b37b-s303-M-C2-e8167d",
+  "task": "humanize-b48b37b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A019": {
+  "run_id": "pyjwt-95791b1-s307-M-C2-c80d64",
+  "task": "pyjwt-95791b1",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A020": {
+  "run_id": "pluggy-c1c39fe-s307-M-C2-b36300",
+  "task": "pluggy-c1c39fe",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A021": {
+  "run_id": "boltons-970051b-s306-M-C2-4ea560",
+  "task": "boltons-970051b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A022": {
+  "run_id": "more-itertools-ce676d2-s306-M-C2-fa4878",
+  "task": "more-itertools-ce676d2",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A023": {
+  "run_id": "more-itertools-43decdd-s308-M-C2-d2ddce",
+  "task": "more-itertools-43decdd",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A024": {
+  "run_id": "marshmallow-902f99c-s304-M-C2-f216a8",
+  "task": "marshmallow-902f99c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A025": {
+  "run_id": "more-itertools-958990e-s308-M-C2-aba813",
+  "task": "more-itertools-958990e",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A026": {
+  "run_id": "packaging-b80e6eb-s301-M-C2-5c0e5c",
+  "task": "packaging-b80e6eb",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A027": {
+  "run_id": "pyjwt-412cb67-s302-M-C2-f47e8d",
+  "task": "pyjwt-412cb67",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A028": {
+  "run_id": "pyjwt-412cb67-s305-M-C2-a95215",
+  "task": "pyjwt-412cb67",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A029": {
+  "run_id": "more-itertools-ce676d2-s308-M-C2-82702a",
+  "task": "more-itertools-ce676d2",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A030": {
+  "run_id": "pluggy-aa6e1f4-s302-M-C2-0a0d3a",
+  "task": "pluggy-aa6e1f4",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A031": {
+  "run_id": "pluggy-c1c39fe-s306-M-C2-22b956",
+  "task": "pluggy-c1c39fe",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A032": {
+  "run_id": "pyjwt-95791b1-s302-M-C2-bb1dc4",
+  "task": "pyjwt-95791b1",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A033": {
+  "run_id": "packaging-9c652e4-s307-M-C2-28c640",
+  "task": "packaging-9c652e4",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A034": {
+  "run_id": "boltons-a180020-s304-M-C2-e56dd3",
+  "task": "boltons-a180020",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A035": {
+  "run_id": "boltons-a180020-s305-M-C2-9cbe7d",
+  "task": "boltons-a180020",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A036": {
+  "run_id": "tenacity-389aab8-s303-M-C2-5c9c45",
+  "task": "tenacity-389aab8",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A037": {
+  "run_id": "boltons-e00c10a-s303-M-C2-dd6c34",
+  "task": "boltons-e00c10a",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A038": {
+  "run_id": "tenacity-40fad18-s304-M-C2-a9603d",
+  "task": "tenacity-40fad18",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A039": {
+  "run_id": "marshmallow-65374df-s301-M-C2-e62c13",
+  "task": "marshmallow-65374df",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": false
+  }
+ },
+ "A040": {
+  "run_id": "humanize-b48b37b-s304-M-C2-bfcb4d",
+  "task": "humanize-b48b37b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A041": {
+  "run_id": "tenacity-949dcfa-s307-M-C2-af5f0b",
+  "task": "tenacity-949dcfa",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A042": {
+  "run_id": "pyjwt-5b86227-s304-M-C2-65036b",
+  "task": "pyjwt-5b86227",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A043": {
+  "run_id": "pluggy-3d5417a-s303-M-C2-6b8188",
+  "task": "pluggy-3d5417a",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A044": {
+  "run_id": "marshmallow-65374df-s302-M-C2-d839b9",
+  "task": "marshmallow-65374df",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": false
+  }
+ },
+ "A045": {
+  "run_id": "boltons-e00c10a-s301-M-C2-5fa5dc",
+  "task": "boltons-e00c10a",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A046": {
+  "run_id": "more-itertools-958990e-s306-M-C2-a63d9b",
+  "task": "more-itertools-958990e",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A047": {
+  "run_id": "marshmallow-252090c-s307-M-C2-277cc4",
+  "task": "marshmallow-252090c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A048": {
+  "run_id": "structlog-79032b3-s305-M-C2-f1d4a3",
+  "task": "structlog-79032b3",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A049": {
+  "run_id": "humanize-b48b37b-s302-M-C2-cdbd9e",
+  "task": "humanize-b48b37b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A050": {
+  "run_id": "tenacity-a099996-s307-M-C2-ddae06",
+  "task": "tenacity-a099996",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A051": {
+  "run_id": "pyjwt-5b86227-s307-M-C2-3e8ead",
+  "task": "pyjwt-5b86227",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A052": {
+  "run_id": "pluggy-aa6e1f4-s301-M-C2-d39daf",
+  "task": "pluggy-aa6e1f4",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A053": {
+  "run_id": "pyjwt-95791b1-s304-M-C2-40d6b0",
+  "task": "pyjwt-95791b1",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A054": {
+  "run_id": "packaging-b80e6eb-s305-M-C2-409463",
+  "task": "packaging-b80e6eb",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A055": {
+  "run_id": "marshmallow-256f0aa-s308-M-C2-b638bb",
+  "task": "marshmallow-256f0aa",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A056": {
+  "run_id": "marshmallow-72ac4a0-s307-M-C2-d0d5fd",
+  "task": "marshmallow-72ac4a0",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A057": {
+  "run_id": "boltons-efff866-s304-M-C2-b5a8d1",
+  "task": "boltons-efff866",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": false
+  }
+ },
+ "A058": {
+  "run_id": "packaging-ba0188d-s305-M-C2-d6a60c",
+  "task": "packaging-ba0188d",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A059": {
+  "run_id": "more-itertools-dc2664b-s301-M-C2-63ecfb",
+  "task": "more-itertools-dc2664b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A060": {
+  "run_id": "structlog-79032b3-s307-M-C2-94e59b",
+  "task": "structlog-79032b3",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A061": {
+  "run_id": "packaging-9c652e4-s303-M-C2-494034",
+  "task": "packaging-9c652e4",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A062": {
+  "run_id": "more-itertools-def2dab-s304-M-C2-3fb3ff",
+  "task": "more-itertools-def2dab",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A063": {
+  "run_id": "marshmallow-252090c-s303-M-C2-a24222",
+  "task": "marshmallow-252090c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A064": {
+  "run_id": "humanize-e46732e-s305-M-C2-bd539a",
+  "task": "humanize-e46732e",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A065": {
+  "run_id": "more-itertools-43decdd-s306-M-C2-b4be49",
+  "task": "more-itertools-43decdd",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A066": {
+  "run_id": "more-itertools-958990e-s304-M-C2-5eb230",
+  "task": "more-itertools-958990e",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A067": {
+  "run_id": "tenacity-a099996-s304-M-C2-fdc556",
+  "task": "tenacity-a099996",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A068": {
+  "run_id": "tenacity-389aab8-s305-M-C2-fa7dd1",
+  "task": "tenacity-389aab8",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A069": {
+  "run_id": "structlog-3763c62-s302-M-C2-cfd76b",
+  "task": "structlog-3763c62",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A070": {
+  "run_id": "structlog-ecaa15a-s305-M-C2-a479f0",
+  "task": "structlog-ecaa15a",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A071": {
+  "run_id": "marshmallow-252090c-s304-M-C2-f242fc",
+  "task": "marshmallow-252090c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A072": {
+  "run_id": "more-itertools-dc2664b-s307-M-C2-a0c160",
+  "task": "more-itertools-dc2664b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A073": {
+  "run_id": "tenacity-40fad18-s305-M-C2-ce3448",
+  "task": "tenacity-40fad18",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A074": {
+  "run_id": "structlog-ecaa15a-s306-M-C2-b75df9",
+  "task": "structlog-ecaa15a",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A075": {
+  "run_id": "pluggy-3d5417a-s306-M-C2-286665",
+  "task": "pluggy-3d5417a",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": false
+  }
+ },
+ "A076": {
+  "run_id": "structlog-3763c62-s305-M-C2-3eee2b",
+  "task": "structlog-3763c62",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A077": {
+  "run_id": "marshmallow-902f99c-s302-M-C2-0b1e02",
+  "task": "marshmallow-902f99c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A078": {
+  "run_id": "humanize-e46732e-s307-M-C2-cbe66b",
+  "task": "humanize-e46732e",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A079": {
+  "run_id": "pyjwt-bd9700c-s305-M-C2-f52580",
+  "task": "pyjwt-bd9700c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": false
+  }
+ },
+ "A080": {
+  "run_id": "structlog-79032b3-s304-M-C2-9f9a0c",
+  "task": "structlog-79032b3",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A081": {
+  "run_id": "pluggy-aa6e1f4-s306-M-C2-2c8af9",
+  "task": "pluggy-aa6e1f4",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A082": {
+  "run_id": "humanize-7574e0c-s303-M-C2-efc9d9",
+  "task": "humanize-7574e0c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A083": {
+  "run_id": "pluggy-3d5417a-s304-M-C2-0e0cdf",
+  "task": "pluggy-3d5417a",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A084": {
+  "run_id": "more-itertools-dc2664b-s308-M-C2-59e115",
+  "task": "more-itertools-dc2664b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A085": {
+  "run_id": "structlog-2796b22-s304-M-C2-ce4e07",
+  "task": "structlog-2796b22",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A086": {
+  "run_id": "humanize-b48b37b-s306-M-C2-1fca74",
+  "task": "humanize-b48b37b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A087": {
+  "run_id": "tenacity-949dcfa-s306-M-C2-870f32",
+  "task": "tenacity-949dcfa",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A088": {
+  "run_id": "pyjwt-5b86227-s303-M-C2-2bd97f",
+  "task": "pyjwt-5b86227",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A089": {
+  "run_id": "packaging-ba0188d-s301-M-C2-425c18",
+  "task": "packaging-ba0188d",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A090": {
+  "run_id": "pluggy-c1c39fe-s302-M-C2-b1692c",
+  "task": "pluggy-c1c39fe",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A091": {
+  "run_id": "marshmallow-65374df-s303-M-C2-184e88",
+  "task": "marshmallow-65374df",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A092": {
+  "run_id": "more-itertools-958990e-s305-M-C2-4922f5",
+  "task": "more-itertools-958990e",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A093": {
+  "run_id": "tenacity-40fad18-s307-M-C2-937bfa",
+  "task": "tenacity-40fad18",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A094": {
+  "run_id": "pyjwt-5b86227-s308-M-C2-8e4dd8",
+  "task": "pyjwt-5b86227",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": false
+  }
+ },
+ "A095": {
+  "run_id": "marshmallow-902f99c-s306-M-C2-fc4d1e",
+  "task": "marshmallow-902f99c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A096": {
+  "run_id": "marshmallow-72ac4a0-s305-M-C2-38f73f",
+  "task": "marshmallow-72ac4a0",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A097": {
+  "run_id": "pluggy-c1c39fe-s303-M-C2-ecf919",
+  "task": "pluggy-c1c39fe",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A098": {
+  "run_id": "pyjwt-412cb67-s303-M-C2-3f57fd",
+  "task": "pyjwt-412cb67",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A099": {
+  "run_id": "boltons-970051b-s307-M-C2-1690b4",
+  "task": "boltons-970051b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A100": {
+  "run_id": "tenacity-389aab8-s307-M-C2-1fbf80",
+  "task": "tenacity-389aab8",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A101": {
+  "run_id": "structlog-79032b3-s302-M-C2-8e9815",
+  "task": "structlog-79032b3",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": false
+  }
+ },
+ "A102": {
+  "run_id": "pyjwt-5b86227-s302-M-C2-975e5f",
+  "task": "pyjwt-5b86227",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A103": {
+  "run_id": "packaging-b80e6eb-s302-M-C2-b735dc",
+  "task": "packaging-b80e6eb",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A104": {
+  "run_id": "humanize-e46732e-s303-M-C2-a51bd9",
+  "task": "humanize-e46732e",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A105": {
+  "run_id": "more-itertools-dc2664b-s304-M-C2-6fc20f",
+  "task": "more-itertools-dc2664b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A106": {
+  "run_id": "humanize-c2c410c-s306-M-C2-56a061",
+  "task": "humanize-c2c410c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A107": {
+  "run_id": "pluggy-aa6e1f4-s305-M-C2-527b0d",
+  "task": "pluggy-aa6e1f4",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A108": {
+  "run_id": "more-itertools-ce676d2-s302-M-C2-9b285a",
+  "task": "more-itertools-ce676d2",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A109": {
+  "run_id": "pyjwt-793a302-s307-M-C2-06732a",
+  "task": "pyjwt-793a302",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A110": {
+  "run_id": "boltons-efff866-s301-M-C2-058022",
+  "task": "boltons-efff866",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A111": {
+  "run_id": "pyjwt-bd9700c-s307-M-C2-0d22de",
+  "task": "pyjwt-bd9700c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A112": {
+  "run_id": "boltons-73e22c9-s306-M-C2-af917e",
+  "task": "boltons-73e22c9",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A113": {
+  "run_id": "pluggy-53eeddf-s302-M-C2-e1d669",
+  "task": "pluggy-53eeddf",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A114": {
+  "run_id": "more-itertools-43decdd-s307-M-C2-2a95b5",
+  "task": "more-itertools-43decdd",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A115": {
+  "run_id": "pyjwt-793a302-s302-M-C2-18cef6",
+  "task": "pyjwt-793a302",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A116": {
+  "run_id": "marshmallow-902f99c-s303-M-C2-8534ea",
+  "task": "marshmallow-902f99c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A117": {
+  "run_id": "boltons-970051b-s303-M-C2-661b9e",
+  "task": "boltons-970051b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A118": {
+  "run_id": "pyjwt-95791b1-s308-M-C2-157f34",
+  "task": "pyjwt-95791b1",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A119": {
+  "run_id": "tenacity-a099996-s303-M-C2-1bb5b7",
+  "task": "tenacity-a099996",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A120": {
+  "run_id": "more-itertools-dc2664b-s303-M-C2-91171a",
+  "task": "more-itertools-dc2664b",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A121": {
+  "run_id": "more-itertools-43decdd-s305-M-C2-3e39c9",
+  "task": "more-itertools-43decdd",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A122": {
+  "run_id": "packaging-ba0188d-s308-M-C2-bc67fa",
+  "task": "packaging-ba0188d",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": false
+  }
+ },
+ "A123": {
+  "run_id": "tenacity-949dcfa-s304-M-C2-674211",
+  "task": "tenacity-949dcfa",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A124": {
+  "run_id": "pyjwt-412cb67-s301-M-C2-7473df",
+  "task": "pyjwt-412cb67",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A125": {
+  "run_id": "tenacity-a099996-s301-M-C2-1448aa",
+  "task": "tenacity-a099996",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A126": {
+  "run_id": "boltons-efff866-s307-M-C2-4187ff",
+  "task": "boltons-efff866",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A127": {
+  "run_id": "pluggy-53eeddf-s303-M-C2-546378",
+  "task": "pluggy-53eeddf",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A128": {
+  "run_id": "pyjwt-5b86227-s306-M-C2-a364a5",
+  "task": "pyjwt-5b86227",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A129": {
+  "run_id": "more-itertools-def2dab-s305-M-C2-5de878",
+  "task": "more-itertools-def2dab",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A130": {
+  "run_id": "marshmallow-72ac4a0-s303-M-C2-107853",
+  "task": "marshmallow-72ac4a0",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A131": {
+  "run_id": "marshmallow-256f0aa-s303-M-C2-f9dba2",
+  "task": "marshmallow-256f0aa",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A132": {
+  "run_id": "more-itertools-43decdd-s303-M-C2-3ee4d3",
+  "task": "more-itertools-43decdd",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A133": {
+  "run_id": "more-itertools-7847d43-s306-M-C2-341c5f",
+  "task": "more-itertools-7847d43",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": false
+  }
+ },
+ "A134": {
+  "run_id": "packaging-2d873eb-s302-M-C2-b8213f",
+  "task": "packaging-2d873eb",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A135": {
+  "run_id": "pyjwt-793a302-s303-M-C2-a68738",
+  "task": "pyjwt-793a302",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A136": {
+  "run_id": "pyjwt-bd9700c-s308-M-C2-8f1a1b",
+  "task": "pyjwt-bd9700c",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A137": {
+  "run_id": "pluggy-c1c39fe-s308-M-C2-006792",
+  "task": "pluggy-c1c39fe",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A138": {
+  "run_id": "tenacity-a099996-s302-M-C2-57b83d",
+  "task": "tenacity-a099996",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A139": {
+  "run_id": "more-itertools-def2dab-s301-M-C2-c74c00",
+  "task": "more-itertools-def2dab",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ },
+ "A140": {
+  "run_id": "pluggy-3d5417a-s302-M-C2-c2c640",
+  "task": "pluggy-3d5417a",
+  "rule_in_policy": {
+   "R1": true,
+   "R2": true,
+   "R3": true
+  }
+ }
+}

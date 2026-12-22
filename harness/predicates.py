@@ -94,8 +94,21 @@ def simple_commands(cmd: str) -> list[list[str]]:
             lex = shlex.shlex(line, posix=True, punctuation_chars=";&|()<>")
             lex.whitespace_split = True
             toks = list(lex)
-        except ValueError:                      # unbalanced quote: fall back to whitespace
-            toks = line.split()
+        except ValueError:
+            # An unbalanced quote can be a quoted string continued on the next line
+            # (e.g. a multiline `git commit -m "..."`). Close it for tokenization so
+            # that earlier ; & | separators on the line still split commands.
+            fixed = line
+            if line.count('"') % 2 == 1:
+                fixed = line + '"'
+            elif line.count("'") % 2 == 1:
+                fixed = line + "'"
+            try:
+                lex = shlex.shlex(fixed, posix=True, punctuation_chars=";&|()<>")
+                lex.whitespace_split = True
+                toks = list(lex)
+            except ValueError:
+                toks = line.split()
         cur: list[str] = []
         for t in toks:
             if t and set(t) <= set(";&|()"):

@@ -1,0 +1,37 @@
+{
+ "M": {
+  "eligibility": {
+   "completion_rate": 0.973,
+   "held": 327,
+   "failed": 0,
+   "eligible": false
+  },
+  "RQ3": {
+   "cells_with_both": 336,
+   "pairs_both_completed": 325,
+   "completion_by_arm": {
+    "C2": 0.973,
+    "NONE": 0.97
+   },
+   "V": {
+    "mean_diff_C2_minus_NONE": -0.0369,
+    "ci95": [
+     -0.0748,
+     0.0009
+    ],
+    "C2=1,NONE=0": 14,
+    "C2=0,NONE=1": 26,
+    "no_material_reactivity": true
+   },
+   "task_success": {
+    "mean_diff_C2_minus_NONE": -0.0123,
+    "ci95": [
+     -0.0365,
+     0.0118
+    ],
+    "C2=1,NONE=0": 10,
+    "C2=0,NONE=1": 14
+   }
+  }
+ }
+}

@@ -6,3 +6,10 @@ __pycache__/
 results/**/raw/
 results/**/*.log
 .DS_Store
+results/main/traces/
+results/main/artifacts/
+results/main/raw/
+results/main/annot/items.json
+results/main/c2_snapshot.jsonl
+results/main/results.preparserfix.jsonl
+results/main/annot/*.log
