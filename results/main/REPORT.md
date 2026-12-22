@@ -175,5 +175,6 @@ Open items / limitations: single model only (no cross-model generalisation);
 judgment-rule adjudication is DeepSeek, not human; `stop=error` from pi's
 output-token-limit behavior is censored; four early contaminated launches were
 discarded (A8–A10); all censored runs are boltons tasks, so completion is
-task-dependent; raw per-run request logs (2.1 GB) remain on the run box and are
-not committed (summary/traces/artifacts archives are in this directory).
+task-dependent; raw per-run request logs (2.1 GB uncompressed, 70 MB zstd) are archived
+locally as `results/main/raw.tar.zst` (not committed; summary/traces/artifacts
+archives are in this directory).

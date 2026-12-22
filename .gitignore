@@ -13,3 +13,5 @@ results/main/annot/items.json
 results/main/c2_snapshot.jsonl
 results/main/results.preparserfix.jsonl
 results/main/annot/*.log
+
+results/main/raw.tar.zst
