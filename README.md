@@ -15,8 +15,11 @@ checked obligations, the 150-tool-call / $1 / 200k-token limits, the system-prom
 policy delivery, the frozen scorers, and the frozen analysis definitions. The
 no-canary arm (NONE, same bundles minus the canary line) is the paper package's
 paired reactivity control and is run if the $30 budget allows (see
-`prereg/AMENDMENTS.md` A5). The paper's judgment-rule LLM annotation is not
-replicated (AMENDMENTS A4).
+`prereg/AMENDMENTS.md` A5). The paper's judgment-rule annotation is run with DeepSeek only: two
+independent pi 1.10.0 DeepSeek judge passes and a DeepSeek adjudication pass
+substitute for the paper's Claude Sonnet 5 + GPT-5.4 judges and human adjudicator
+(AMENDMENTS A4/A7). Every model call in this repository uses
+`magpie/auto/deepseek-v4.1-flash` via pi 1.10.0 — no other model or provider.
 
 **Status:** see `results/pilot/PILOT-REPORT.md` and `results/main/` for the current
 pilot/sweep status. Design frozen before data in `prereg/design.md` +
