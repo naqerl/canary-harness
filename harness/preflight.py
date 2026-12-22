@@ -22,7 +22,7 @@ import workspace as wsmod  # noqa: E402
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repos-dir", default="/root/canary/repos")
-    ap.add_argument("--venvs-root", default="/root/canary/venvs")
+    ap.add_argument("--venvs-root", default="/opt/canary-venvs")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", default=str(ROOT / "results" / "preflight.json"))
     args = ap.parse_args()

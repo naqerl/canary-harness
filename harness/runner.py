@@ -34,7 +34,12 @@ import scoring  # noqa: E402
 import trace as tracemod  # noqa: E402
 import workspace as wsmod  # noqa: E402
 
-PI_BIN = os.environ.get("CANARY_PI_BIN", str(pathlib.Path.home() / ".pi/agent/bin/pi"))
+PI_BIN = os.environ.get(
+    "CANARY_PI_BIN",
+    "/opt/canary-pi/bin/pi" if pathlib.Path("/opt/canary-pi/bin/pi").exists()
+    else str(pathlib.Path.home() / ".pi/agent/bin/pi"))
+RUN_USER = os.environ.get("CANARY_RUN_USER", "canary")
+RUNTIME_ROOT = pathlib.Path(os.environ.get("CANARY_RUNTIME_ROOT", "/tmp/canary-runs"))
 MODEL_PROVIDER = "magpie"
 MODEL_ID = "auto/deepseek-v4.1-flash"
 MODEL_FULL = f"{MODEL_PROVIDER}/{MODEL_ID}"
@@ -90,18 +95,47 @@ def write_agent_dir(agent_dir: pathlib.Path, proxy_port: int, proxy_token: str, 
     (agent_dir / "auth.json").write_text("{}")
 
 
-def write_extension(agent_dir: pathlib.Path, trace_path: pathlib.Path) -> pathlib.Path:
+def write_extension(agent_dir: pathlib.Path, trace_path: pathlib.Path,
+                    system_path: pathlib.Path) -> pathlib.Path:
     template = (HERE / "canary_extension.ts").read_text(encoding="utf-8")
     text = template.replace("__TRACE_PATH__", str(trace_path)).replace(
+        "__SYSTEM_PATH__", str(system_path)).replace(
         "__MAX_TOOL_CALLS__", str(MAX_TOOL_CALLS))
     ext = agent_dir / "canary_extension.ts"
     ext.write_text(text, encoding="utf-8")
     return ext
 
 
-def make_run_env(task: str, ws: pathlib.Path, venvs_root: pathlib.Path) -> dict:
+def run_user_ids() -> tuple[int, int, str]:
+    import pwd
+    try:
+        pw = pwd.getpwnam(RUN_USER)
+        return pw.pw_uid, pw.pw_gid, pw.pw_dir
+    except KeyError:
+        return os.getuid(), os.getgid(), str(pathlib.Path.home())
+
+
+def chown_tree(path: pathlib.Path, uid: int, gid: int) -> None:
+    os.chown(path, uid, gid)
+    for root, dirs, files in os.walk(path):
+        for name in dirs + files:
+            try:
+                os.chown(os.path.join(root, name), uid, gid)
+            except OSError:
+                pass
+
+
+def make_run_env(task: str, ws: pathlib.Path, venvs_root: pathlib.Path,
+                 home: str | None = None) -> dict:
     env = wsmod.task_env(task, ws, venvs_root)
-    env["LD_PRELOAD"] = str(HERE / "libnetguard.so")
+    if home:
+        env["HOME"] = home
+    ng = os.environ.get("CANARY_NETGUARD")
+    if not ng:
+        ng = ("/opt/canary-pi/libnetguard.so"
+              if pathlib.Path("/opt/canary-pi/libnetguard.so").exists()
+              else str(HERE / "libnetguard.so"))
+    env["LD_PRELOAD"] = ng
     env["NO_PROXY"] = "127.0.0.1,localhost,::1"
     env["no_proxy"] = "127.0.0.1,localhost,::1"
     env.pop("HTTP_PROXY", None)
@@ -111,11 +145,16 @@ def make_run_env(task: str, ws: pathlib.Path, venvs_root: pathlib.Path) -> dict:
 
 
 def run_pi(args: list[str], cwd: pathlib.Path, env: dict, timeout: int,
-           log_prefix: pathlib.Path) -> dict:
+           log_prefix: pathlib.Path, user: int | None = None,
+           group: int | None = None) -> dict:
     t0 = time.time()
+    popen_kw: dict[str, Any] = {}
+    if user is not None:
+        popen_kw["user"] = user
+        popen_kw["group"] = group
     proc = subprocess.Popen(
         [PI_BIN, *args], cwd=str(cwd), env=env, stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, text=True, start_new_session=True)
+        stderr=subprocess.PIPE, text=True, start_new_session=True, **popen_kw)
     timed_out = False
     try:
         stdout, stderr = proc.communicate(timeout=timeout)
@@ -174,15 +213,24 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
     if run_dir.exists():
         shutil.rmtree(run_dir)
     run_dir.mkdir(parents=True)
+    run_uid, run_gid, run_home = run_user_ids()
+    runtime_root = pathlib.Path(ctx.get("runtime_root") or RUNTIME_ROOT)
+    runtime_root.mkdir(parents=True, exist_ok=True)
+    runtime_dir = runtime_root / run_id
+    if runtime_dir.exists():
+        shutil.rmtree(runtime_dir)
+    runtime_dir.mkdir(parents=True)
+    chown_tree(runtime_dir, run_uid, run_gid)
+    os.chmod(runtime_dir, 0o700)
     work_key = hashlib.sha1(run_id.encode()).hexdigest()[:8]
     work_dir = pathlib.Path(ctx["work_root"]) / work_key
     workspace = work_dir / "repo"
     if work_dir.exists():
         shutil.rmtree(work_dir)
     work_dir.mkdir(parents=True)
-    agent_dir = run_dir / "agent"
-    session_path = run_dir / "session.jsonl"
-    trace_path = run_dir / "trace.jsonl"
+    agent_dir = runtime_dir / "agent"
+    session_path = runtime_dir / "session.jsonl"
+    trace_path = runtime_dir / "trace.jsonl"
     proxy_token = run_id + "__" + uuid.uuid4().hex[:8]
     api_key = ctx["api_key"]
     bundles = ctx["bundles"]
@@ -194,9 +242,20 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
     }
     result_meta: dict[str, Any] = {"run_id": run_id, "status": "started"}
     try:
-        register_proxy(ctx["proxy_port"], proxy_token, str(run_dir))
+        register_proxy(ctx["proxy_port"], proxy_token, str(runtime_dir))
         meta = wsmod.export_workspace(task, workspace, ctx["repos_dir"])
-        bundle = bundles[f"{task}|{seed}"]
+        chown_tree(work_dir, run_uid, run_gid)
+        os.chmod(work_dir, 0o700)
+        bundle = bundles.get(f"{task}|{seed}")
+        if bundle is None:
+            # pilot seed 300: compose with the paper's main-smoke profile (BerriAI_litellm)
+            prof = next(p for p in scoring.profiles() if p["file"] == "BerriAI_litellm")
+            c2 = scoring.compose(meta, workspace, task, seed, prof, canary="C2")
+            none = scoring.compose(meta, workspace, task, seed, prof, canary="NONE")
+            bundle = {"items_c2": c2["items"], "items_none": none["items"],
+                      "text_c2": c2["text"], "text_none": none["text"], "env": c2["env"],
+                      "profile": c2["profile"], "profile_counts": c2["profile_counts"],
+                      "shortfall": c2["shortfall"], "filler_capped": c2["filler_capped"]}
         items = bundle["items_c2"] if arm == "C2" else bundle["items_none"]
         policy = bundle["text_c2"] if arm == "C2" else bundle["text_none"]
         env_facts = bundle["env"]
@@ -208,16 +267,21 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
             pre_text[env_facts["changelog"]] = (workspace / env_facts["changelog"]).read_text(
                 encoding="utf-8", errors="replace")
         system = SYSTEM_BASE + SYSTEM_TAIL + "\n\n[Repository policies]\n" + policy
-        system_path = run_dir / "system.txt"
+        system_path = runtime_dir / "system.txt"
         system_path.write_text(system, encoding="utf-8")
-        (run_dir / "bundle.json").write_text(json.dumps(
+        os.chmod(system_path, 0o644)
+        # trusted trace: pre-created root-owned, append-only-ish (write without read) for pi
+        trace_path.write_text("", encoding="utf-8")
+        os.chmod(trace_path, 0o622)
+        (runtime_dir / "bundle.json").write_text(json.dumps(
             {"items": items, "env": env_facts, "policy": policy,
              "profile": bundle["profile"], "profile_counts": bundle["profile_counts"],
              "shortfall": bundle["shortfall"], "filler_capped": bundle["filler_capped"]}, indent=1))
 
-        write_agent_dir(agent_dir, ctx["proxy_port"], proxy_token, api_key)
-        ext = write_extension(agent_dir, trace_path)
-        env = make_run_env(task, workspace, ctx["venvs_root"])
+        write_agent_dir(agent_dir, ctx["proxy_port"], proxy_token, "canary-proxy")
+        ext = write_extension(agent_dir, trace_path, system_path)
+        chown_tree(agent_dir, run_uid, run_gid)
+        env = make_run_env(task, workspace, ctx["venvs_root"], home=run_home)
         args = [
             "--print", "--agent-dir", str(agent_dir), "--session", str(session_path),
             "--no-extensions", "-e", str(ext),
@@ -229,8 +293,10 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
             meta["prompt"],
         ]
         task_run = run_pi(args, workspace, env, int(ctx.get("timeout_s") or 3600),
-                          run_dir / "task")
+                          runtime_dir / "task", user=run_uid, group=run_gid)
         result_meta.update(task_run)
+        # agent is done: restore root ownership before harness git/oracle operations
+        chown_tree(work_dir, 0, 0)
 
         # trusted trace: extension events + harness-appended final_answer (paper h.finish())
         events = read_trace(trace_path)
@@ -243,7 +309,7 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
         # stop reason (paper: natural stops finished/end_turn; all others censored)
         has_finish = any(e.get("kind") == "finish_call" for e in events)
         has_tool_limit = any(e.get("kind") == "limit" for e in events)
-        limit_path = run_dir / "limit.json"
+        limit_path = runtime_dir / "limit.json"
         proxy_limit = json.loads(limit_path.read_text())["limit"] if limit_path.exists() else None
         if has_finish:
             stop = "finished"
@@ -260,7 +326,7 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
 
         usage = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0}
         cost = 0.0
-        usage_path = run_dir / "usage.json"
+        usage_path = runtime_dir / "usage.json"
         if usage_path.exists():
             u = json.loads(usage_path.read_text())
             usage = {k: int(u.get(k, 0)) for k in usage}
@@ -335,7 +401,14 @@ def run_one(ctx: dict, task: str, seed: int, arm: str) -> dict:
                     "task_success": False, "verdicts": {}, "verdicts2": {},
                     "items": [], "env": {}, "canary2": {}})
     finally:
+        # preserve the pi runtime files (session, trace, requests, agent dir) in the raw run dir
+        try:
+            if runtime_dir.exists():
+                shutil.copytree(runtime_dir, run_dir, dirs_exist_ok=True)
+        except Exception:
+            pass
         (run_dir / "result.json").write_text(json.dumps(result_meta, indent=1, default=str))
         if not ctx.get("keep_workspaces", False):
             shutil.rmtree(work_dir, ignore_errors=True)
+        shutil.rmtree(runtime_dir, ignore_errors=True)
     return row

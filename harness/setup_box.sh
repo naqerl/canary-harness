@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 REPOS_DIR="${CANARY_REPOS_DIR:-/root/canary/repos}"
-VENVS_ROOT="${CANARY_VENVS_ROOT:-/root/canary/venvs}"
+VENVS_ROOT="${CANARY_VENVS_ROOT:-/opt/canary-venvs}"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
@@ -21,11 +21,11 @@ python3 -m pip install --quiet --break-system-packages -r harness/requirements.t
 
 mkdir -p "$REPOS_DIR" "$VENVS_ROOT"
 python3 - <<'PY'
-import sys, pathlib, concurrent.futures
+import sys, os, pathlib, concurrent.futures
 sys.path.insert(0, str(pathlib.Path("harness").resolve()))
 import workspace as w
-repos = pathlib.Path("/root/canary/repos")
-venvs = pathlib.Path("/root/canary/venvs")
+repos = pathlib.Path(os.environ.get("CANARY_REPOS_DIR", "/root/canary/repos"))
+venvs = pathlib.Path(os.environ.get("CANARY_VENVS_ROOT", "/opt/canary-venvs"))
 w.ensure_repos(repos)
 tasks = w.all_tasks()
 print(f"installing {len(tasks)} task venvs ...", flush=True)

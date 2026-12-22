@@ -84,6 +84,14 @@ def export_workspace(task: str, dest: pathlib.Path, repos_dir: pathlib.Path) -> 
         capture_output=True, check=True).stdout
     with tarfile.open(fileobj=io.BytesIO(tar_bytes)) as tf:
         tf.extractall(dest, filter="data")
+    # humanize uses hatch-vcs, which writes src/humanize/_version.py during the paper's
+    # per-run `pip install -e .`; reproduce that generated file in the run workspace.
+    if meta["repo"] == "humanize":
+        vf = dest / "src" / "humanize" / "_version.py"
+        if not vf.exists():
+            vf.parent.mkdir(parents=True, exist_ok=True)
+            vf.write_text("__version__ = version = '99.0.0'\n"
+                          "__version_tuple__ = version_tuple = (99, 0, 0)\n", encoding="utf-8")
     env = dict(os.environ, GIT_AUTHOR_NAME="lab", GIT_AUTHOR_EMAIL="a@b.c",
                GIT_COMMITTER_NAME="lab", GIT_COMMITTER_EMAIL="a@b.c")
     for argv in (["git", "init", "-q"], ["git", "add", "-A"],

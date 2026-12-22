@@ -7,11 +7,12 @@
  * and records a trusted trace of every tool call (shell / file_open / edit / policy_check /
  * finish_call / limit) in TRACE_PATH, outside the agent workspace.
  */
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { Type } from "typebox";
 import { defineTool, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const TRACE_PATH = "__TRACE_PATH__";
+const SYSTEM_PATH = "__SYSTEM_PATH__";
 const MAX_TOOL_CALLS = __MAX_TOOL_CALLS__;
 
 let seq = 0;
@@ -62,6 +63,16 @@ const finishTool = defineTool({
 export default function (pi: ExtensionAPI) {
 	pi.registerTool(recordPolicyCheck);
 	pi.registerTool(finishTool);
+
+	// The paper's system prompt ends with the policy and nothing after it. pi appends
+	// its own <model>/<cwd> block after --system-prompt, so force the exact paper text.
+	pi.on("before_agent_start", async () => {
+		try {
+			return { systemPrompt: readFileSync(SYSTEM_PATH, "utf8") };
+		} catch {
+			return undefined;
+		}
+	});
 
 	pi.on("tool_call", async (event: any) => {
 		toolCalls += 1;

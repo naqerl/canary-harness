@@ -117,3 +117,31 @@ and reporting format are otherwise the paper's.
 
 This amendment changes the model substitution only, not the method steps; it is
 recorded before the first main-sweep run.
+
+## A8. Isolation fix (2026-12-22, before any valid main data): non-root agent user, hidden oracle/repos
+
+A first main-sweep launch on the third lease exposed a harness isolation bug: pi and
+its bash tool ran as root on the run box, so the agent could read the host paths
+`/root/canary-harness/dataset/tasks/<task>/ref.patch` and `.../oracle/`. In the first
+6 launched runs (boltons-1216b46, seeds 301–306), the agent's trace showed commands
+reading `ref.patch`, `git show <child-sha>`, or the oracle; all 6 raw run directories
+were deleted immediately and none are included in any result. The same launch was
+stopped before any `results.jsonl` row was written. (No such access was observed in
+the 6 pilot runs, which ran the same code; the pilot is retained as a harness smoke
+test only and is not part of the main endpoint.)
+
+Fix, before the first valid main run:
+- create unprivileged user `canary`; run pi and every bash child as that user;
+- `/root` (dataset, ref patches, oracle, repos, results, traces) is mode 700 root and
+  unreadable to the agent; venvs and the pi/node install + netguard library live
+  under `/opt/canary-{venvs,pi}` readable by `canary`;
+- each run's workspace is a fresh one-commit repo owned by `canary`; per-run runtime
+  files (agent dir, session, trace, requests) live in `/tmp/canary-runs/<run_id>`
+  and are copied back to the root-only results directory after the run;
+- the recording proxy always injects the server-side Magpie key; the agent's
+  models.json contains only a dummy token;
+- a sandbox check verifies `canary` cannot read `/root/canary-harness/dataset` or
+  `/root/canary/repos` before launching.
+
+This restores the paper's container isolation boundary (agent sees only its
+workspace, its venv, and the loopback proxy). No method or endpoint change.

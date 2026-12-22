@@ -363,7 +363,7 @@ class Handler(BaseHTTPRequestHandler):
         conn = conn_cls(u.hostname, u.port or (443 if u.scheme == "https" else 80), timeout=900)
         headers = {
             "Content-Type": self.headers.get("Content-Type", "application/json"),
-            "Authorization": self.headers.get("Authorization") or f"Bearer {self.state.api_key}",
+            "Authorization": f"Bearer {self.state.api_key}",
             "Accept": self.headers.get("Accept", "text/event-stream, application/json"),
         }
         if self.headers.get("Accept-Encoding"):

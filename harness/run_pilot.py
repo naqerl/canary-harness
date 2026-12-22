@@ -53,7 +53,7 @@ def main() -> None:
     ap.add_argument("--results-dir", default=str(ROOT / "results" / "pilot"))
     ap.add_argument("--work-root", default="/tmp/canary-work")
     ap.add_argument("--repos-dir", default="/root/canary/repos")
-    ap.add_argument("--venvs-root", default="/root/canary/venvs")
+    ap.add_argument("--venvs-root", default="/opt/canary-venvs")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--proxy-port", type=int, default=18080)
@@ -111,8 +111,8 @@ def main() -> None:
 
     ctx = {
         "proxy_port": proxy_port, "results_dir": str(results_dir),
-        "work_root": str(work_root), "repos_dir": str(repos_dir),
-        "venvs_root": str(venvs_root), "api_key": api_key,
+        "work_root": str(work_root), "repos_dir": repos_dir,
+        "venvs_root": venvs_root, "api_key": api_key,
         "timeout_s": args.timeout, "keep_workspaces": args.keep_workspaces,
         "bundles": bundles,
     }
@@ -130,6 +130,7 @@ def main() -> None:
     done_n = 0
 
     def work(cell: dict) -> None:
+        nonlocal done_n
         with lock:
             if state["stop"] or state["spent"] + args.workers * args.reserve_per_run > args.budget:
                 state["stop"] = True
