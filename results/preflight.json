@@ -1,0 +1,472 @@
+{
+ "boltons-970051b": {
+  "task": "boltons-970051b",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "t be a '\n                                 'keyword: %r' % name)\n>           if name[0].isdigit():\n               ^^^^^^^\nE           IndexError: string index out of range\n\nboltons/namedutils.py:170: IndexError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_namedutils.py::test_empty_field_name_raises_value_error[namedtuple]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.04s\n",
+  "ref_tail": "...........                                                              [100%]\n11 passed in 0.03s\n"
+ },
+ "boltons-73e22c9": {
+  "task": "boltons-73e22c9",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": " 0:\n            return 3  # Gamma\n        else:\n>           k = c1 ** 2 / (4 * c0 * c2)\n                ^^^^^^^^^^^^^^^^^^^^^^^\nE           ZeroDivisionError: float division by zero\n\nboltons/statsutils.py:469: ZeroDivisionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_statsutils.py::test_pearson_type_zero_denominator\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.05s\n",
+  "ref_tail": ".....                                                                    [100%]\n5 passed in 0.03s\n"
+ },
+ "boltons-a180020": {
+  "task": "boltons-a180020",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "item):\n        \"add(item) -> add item to the set\"\n>       if item not in self.item_index_map:\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unhashable type: 'list'\n\nboltons/setutils.py:252: TypeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_setutils.py::test_indexed_set_update_multiple_iterables[list]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.11s\n",
+  "ref_tail": "................                                                         [100%]\n16 passed in 0.16s\n"
+ },
+ "boltons-1216b46": {
+  "task": "boltons-1216b46",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": " [(2, 10), (5, 1)]\nE       assert [] == [(2, 10), (5, 1)]\nE         \nE         Right contains 2 more items, first extra item: (2, 10)\nE         Use -v to get more diff\n\n.oracle_tests/tests/test_cacheutils.py:474: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_cacheutils.py::test_threshold_counter - asser...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 17 passed in 0.34s\n",
+  "ref_tail": "........................................................................ [ 36%]\n........................................................................ [ 72%]\n........................................................                 [100%]\n200 passed in 0.45s\n"
+ },
+ "humanize-7574e0c": {
+  "task": "humanize-7574e0c",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [
+   "src/humanize/_version.py"
+  ],
+  "problems": [],
+  "null_tail": "00 V\u001b[39;49;00m\u001b[90m\u001b[39;49;00m\u001b[0m\n\n\u001b[1m\u001b[31m.oracle_tests/tests/test_number.py\u001b[0m:316: AssertionError\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m .oracle_tests/tests/test_number.py::\u001b[1mtest_metric[[999.9, 'V']-1.00 kV]\u001b[0m - AssertionError: assert '1000 V' == '1.00 kV'\n\u001b[31m!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\u001b[0m\n\u001b[31m\u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m174 passed\u001b[0m\u001b[31m in 0.24s\u001b[0m\u001b[0m\n",
+  "ref_tail": "[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 95%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                               [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m226 passed\u001b[0m\u001b[32m in 0.20s\u001b[0m\u001b[0m\n"
+ },
+ "boltons-efff866": {
+  "task": "boltons-efff866",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": ":0], Bits(0, 0)):\n            assert len(bits) == 0\n>           assert bits.as_bin() == ''\nE           AssertionError: assert '0' == ''\nE             \nE             + 0\n\n.oracle_tests/tests/test_mathutils.py:135: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_mathutils.py::test_empty_bits_conversions - A...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 12 passed in 0.07s\n",
+  "ref_tail": "..............                                                           [100%]\n14 passed in 0.05s\n"
+ },
+ "boltons-e00c10a": {
+  "task": "boltons-e00c10a",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "except IndexError:\n            pass\n        else:\n>           assert False, 'expected IndexError'\nE           AssertionError: expected IndexError\nE           assert False\n\n.oracle_tests/tests/test_listutils.py:162: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_listutils.py::test_barrel_list_getitem_past_end\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed in 0.23s\n",
+  "ref_tail": "....................                                                     [100%]\n20 passed in 0.33s\n"
+ },
+ "humanize-b48b37b": {
+  "task": "humanize-b48b37b",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [
+   "src/humanize/_version.py"
+  ],
+  "problems": [],
+  "null_tail": " convert float infinity to integer\u001b[0m\n\n\u001b[1m\u001b[31msrc/humanize/time.py\u001b[0m:151: OverflowError\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m .oracle_tests/tests/test_time.py::\u001b[1mtest_naturaldelta_non_finite[inf-inf]\u001b[0m - OverflowError: cannot convert float infinity to integer\n\u001b[31m!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\u001b[0m\n\u001b[31m\u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m40 passed\u001b[0m\u001b[31m in 0.26s\u001b[0m\u001b[0m\n",
+  "ref_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 93%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                              [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m387 passed\u001b[0m\u001b[32m in 1.33s\u001b[0m\u001b[0m\n"
+ },
+ "humanize-c2c410c": {
+  "task": "humanize-c2c410c",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [
+   "src/humanize/_version.py"
+  ],
+  "problems": [],
+  "null_tail": "mE         ?    +\u001b[90m\u001b[39;49;00m\u001b[0m\n\n\u001b[1m\u001b[31m.oracle_tests/tests/test_number.py\u001b[0m:192: AssertionError\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m .oracle_tests/tests/test_number.py::\u001b[1mtest_fractional[-1.3--1 3/10]\u001b[0m - AssertionError: assert '-1 -3/10' == '-1 3/10'\n\u001b[31m!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\u001b[0m\n\u001b[31m\u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m127 passed\u001b[0m\u001b[31m in 0.18s\u001b[0m\u001b[0m\n",
+  "ref_tail": "[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 97%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                                   [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m222 passed\u001b[0m\u001b[32m in 0.21s\u001b[0m\u001b[0m\n"
+ },
+ "humanize-e46732e": {
+  "task": "humanize-e46732e",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [
+   "src/humanize/_version.py"
+  ],
+  "problems": [],
+  "null_tail": "\u001b[31mE         ?     +\u001b[90m\u001b[39;49;00m\u001b[0m\n\n\u001b[1m\u001b[31m.oracle_tests/tests/test_number.py\u001b[0m:338: AssertionError\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m .oracle_tests/tests/test_number.py::\u001b[1mtest_metric[[9999]-10.0 k]\u001b[0m - AssertionError: assert '10.00 k' == '10.0 k'\n\u001b[31m!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\u001b[0m\n\u001b[31m\u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m182 passed\u001b[0m\u001b[31m in 0.24s\u001b[0m\u001b[0m\n",
+  "ref_tail": "2m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 90%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                 [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m240 passed\u001b[0m\u001b[32m in 0.21s\u001b[0m\u001b[0m\n"
+ },
+ "marshmallow-256f0aa": {
+  "task": "marshmallow-256f0aa",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "chema):\n>       name = fields.Str(pre_load=str)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: Field.__init__() got an unexpected keyword argument 'pre_load'\n\n.oracle_tests/tests/test_fields.py:639: TypeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_fields.py::TestFieldPreAndPostLoad::test_field_pre_load\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 96 passed in 0.23s\n",
+  "ref_tail": "........................................................................ [ 67%]\n...................................                                      [100%]\n107 passed in 0.19s\n"
+ },
+ "marshmallow-252090c": {
+  "task": "marshmallow-252090c",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "=partial)\n>           raise exc\nE           marshmallow.exceptions.ValidationError: {'homeAddress': {'zip_code': ['Missing data for required field.']}}\n\nsrc/marshmallow/schema.py:938: ValidationError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_deserialization.py::TestValidation::test_nested_partial_tuple_with_data_key\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 341 passed in 0.72s\n",
+  "ref_tail": "........................................................................ [ 18%]\n........................................................................ [ 37%]\n........................................................................ [ 56%]\n........................................................................ [ 75%]\n........................................................................ [ 94%]\n......................                                                   [100%]\n382 passed in 0.78s\n"
+ },
+ "marshmallow-65374df": {
+  "task": "marshmallow-65374df",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": " assert [('1', 'one')...('', 'three')] == [('1', 'one'), ('2', 'two')]\nE         \nE         Left contains one more item: ('', 'three')\nE         Use -v to get more diff\n\n.oracle_tests/tests/test_validate.py:730: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_validate.py::test_oneof_options - AssertionEr...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 181 passed in 0.38s\n",
+  "ref_tail": "........................................................................ [ 36%]\n........................................................................ [ 72%]\n.......................................................                  [100%]\n199 passed in 0.31s\n"
+ },
+ "marshmallow-72ac4a0": {
+  "task": "marshmallow-72ac4a0",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "pytest.raises(ValidationError, match=\"Not a valid datetime.\"):\nE       Failed: DID NOT RAISE ValidationError\n\n.oracle_tests/tests/test_deserialization.py:595: Failed\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_deserialization.py::TestFieldDeserialization::test_boolean_timestamp_field_deserialization[True-timestamp_ms]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 120 passed in 0.53s\n",
+  "ref_tail": "........................................................................ [ 17%]\n........................................................................ [ 35%]\n........................................................................ [ 52%]\n........................................................................ [ 70%]\n........................................................................ [ 88%]\n.................................................                        [100%]\n409 passed in 0.72s\n"
+ },
+ "marshmallow-902f99c": {
+  "task": "marshmallow-902f99c",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "regex.search(value)\n    \n        if not matched:\n>           raise ValidationError(message)\nE           marshmallow.exceptions.ValidationError: Not a valid URL.\n\nsrc/marshmallow/validate.py:242: ValidationError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_validate.py::test_url_absolute_valid[http://example.org#fragment]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 22 passed in 0.30s\n",
+  "ref_tail": "........................................................................ [ 32%]\n........................................................................ [ 65%]\n........................................................................ [ 97%]\n.....                                                                    [100%]\n221 passed in 0.45s\n"
+ },
+ "more-itertools-7847d43": {
+  "task": "more-itertools-7847d43",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "      self.assertEqual([next(it), next(it)], [1, 2])\n>       with self.assertRaises(TypeError):\nE       AssertionError: TypeError not raised\n\n.oracle_tests/tests/test_more.py:5087: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_more.py::ValueChainTests::test_type_error_while_iterating\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 423 passed, 3225 subtests passed in 2.04s\n",
+  "ref_tail": "............................................................................................................... [ 51%]\n.............................................................................................................................................. [ 74%]\n........................................................................................ [ 89%]\n..............................................................                       [100%]\n597 passed, 11189 subtests passed in 8.18s\n"
+ },
+ "more-itertools-958990e": {
+  "task": "more-itertools-958990e",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "      seq = 'ABCDEFG'\n>       self.assertRaises(ValueError, lambda: list(mi.sliced(seq, -1)))\nE       AssertionError: ValueError not raised by <lambda>\n\n.oracle_tests/tests/test_more.py:1414: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_more.py::SlicedTests::test_negative - Asserti...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 128 passed, 61 subtests passed in 1.03s\n",
+  "ref_tail": "......................................................................................................................................... [ 62%]\n.................................... [ 68%]\n.............................................................................................. [ 84%]\n........................................................................................ [ 99%]\n.                                                              [100%]\n587 passed, 10080 subtests passed in 8.09s\n"
+ },
+ "more-itertools-ce676d2": {
+  "task": "more-itertools-ce676d2",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "tional elements.\nE               First extra element 0:\nE               []\nE               \nE               - [[]]\nE               + []\n\n.oracle_tests/tests/test_more.py:1555: AssertionError\n=========================== short test summary info ============================\nSUBFAILED(maxsplit=0) .oracle_tests/tests/test_more.py::SplitBeforeTest::test_empty_collection\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 141 passed, 1194 subtests passed in 1.16s\n",
+  "ref_tail": "............................. [ 39%]\n.................................................. [ 47%]\n..................................................................... [ 59%]\n..................................... [ 65%]\n.................................... [ 71%]\n.............................................................................................. [ 87%]\n............................................................ [ 97%]\n.................  [100%]\n598 passed, 11209 subtests passed in 7.79s\n"
+ },
+ "more-itertools-43decdd": {
+  "task": "more-itertools-43decdd",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "test_recipes.py::IterIndexTests::test_negative_start_and_stop\nSUBFAILED(kwargs={'stop': -2}, wrapper=<built-in function iter>) .oracle_tests/tests/test_recipes.py::IterIndexTests::test_negative_start_and_stop\nSUBFAILED(kwargs={'start': -5, 'stop': -1}, wrapper=<built-in function iter>) .oracle_tests/tests/test_recipes.py::IterIndexTests::test_negative_start_and_stop\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 4 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n4 failed, 110 passed, 67 subtests passed in 1.04s\n",
+  "ref_tail": "....................................................................................................... [ 73%]\n......................................          [100%]\n141 passed, 9858 subtests passed in 14.69s\n"
+ },
+ "packaging-2d873eb": {
+  "task": "packaging-2d873eb",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "      = <packaging.metadata.Metadata object at 0x7a0119489c70>\nself       = <tests.test_metadata.TestMetadata object at 0x7a01199c3b60>\nsummary    = 'Hello\\rAgain'\n\n.oracle_tests/tests/test_metadata.py:725: Failed\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_metadata.py::TestMetadata::test_invalid_summary[Hello\\rAgain]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 161 passed in 0.39s\n",
+  "ref_tail": "........................................................................ [ 21%]\n........................................................................ [ 42%]\n........................................................................ [ 63%]\n........................................................................ [ 84%]\n......................................................                   [100%]\n342 passed in 0.49s\n"
+ },
+ "packaging-9c652e4": {
+  "task": "packaging-9c652e4",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "= []\npredicate  = <function test_prefer_sdist_predicate.<locals>.predicate at 0x74122e8a7060>\nprefer_sdist = False\nwheel_python_tag = 'py3'\n\n.oracle_tests/tests/test_pylock_select.py:378: TypeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_pylock_select.py::test_prefer_sdist_predicate[compatible-wheel-predicate-false]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.08s\n",
+  "ref_tail": ".........................                                                [100%]\n25 passed in 0.09s\n"
+ },
+ "packaging-b80e6eb": {
+  "task": "packaging-b80e6eb",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "n=<Version('1.0')>, environments=[], requires_python=None, extras=None, dependency_groups=None, default_groups=None, created_by='some_tool', packages=[], tool=None)\n\n.oracle_tests/tests/test_pylock_select.py:85: Failed\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_pylock_select.py::test_lock_no_matching_env[environments0]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.07s\n",
+  "ref_tail": ".............................                                            [100%]\n29 passed in 0.10s\n"
+ },
+ "more-itertools-dc2664b": {
+  "task": "more-itertools-dc2664b",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "):\n>               self.assertIn(v, r)\nE               AssertionError: 0.30000000000000004 not found in numeric_range(0.0, 1.0, 0.1)\n\n.oracle_tests/tests/test_more.py:2788: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 236 passed, 1175 subtests passed in 1.09s\n",
+  "ref_tail": "............................................................................................... [ 53%]\n............................................................................... [ 66%]\n............................................................... [ 76%]\n........................................................................................ [ 91%]\n.............................................. [ 99%]\n...                                    [100%]\n594 passed, 11179 subtests passed in 7.52s\n"
+ },
+ "pluggy-3d5417a": {
+  "task": "pluggy-3d5417a",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "=[plugin1])\n>       assert hc() == [2]\nE       assert [2, 1] == [2]\nE         \nE         Left contains one more item: 1\nE         Use -v to get more diff\n\n.oracle_tests/testing/test_pluginmanager.py:746: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/testing/test_pluginmanager.py::test_subset_hook_caller_with_specname\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 50 passed in 0.19s\n",
+  "ref_tail": "..................................................................       [100%]\n66 passed in 0.17s\n"
+ },
+ "more-itertools-def2dab": {
+  "task": "more-itertools-def2dab",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "\n                )\n>               raise too_long or ValueError(msg)\nE               ValueError: Expected exactly one item in iterable, but got 0, 1, and perhaps more.\n\nmore_itertools/more.py:665: ValueError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_more.py::OneTests::test_falsy_custom_exception\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 60 passed, 1157 subtests passed in 1.07s\n",
+  "ref_tail": "........................................... [ 46%]\n..................................................................... [ 58%]\n..................................... [ 64%]\n.................................... [ 70%]\n.................................................................................. [ 83%]\n.............................................................. [ 93%]\n.....................................                                    [100%]\n608 passed, 11309 subtests passed in 8.07s\n"
+ },
+ "pluggy-53eeddf": {
+  "task": "pluggy-53eeddf",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "_____\n\n    def test_dist_facade_list_attributes() -> None:\n>       from pluggy._compat import DistFacade\nE       ModuleNotFoundError: No module named 'pluggy._compat'\n\n.oracle_tests/testing/test_details.py:200: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED .oracle_tests/testing/test_details.py::test_dist_facade_list_attributes\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 6 passed in 0.12s\n",
+  "ref_tail": ".......................................................                  [100%]\n55 passed in 0.17s\n"
+ },
+ "pluggy-aa6e1f4": {
+  "task": "pluggy-aa6e1f4",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "tance_attribute_function_is_not_bound.<locals>.Plugin object at 0x7c9f47c63aa0>] != [1]\nE         Use -v to get more diff\n\n.oracle_tests/testing/test_pluginmanager.py:226: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/testing/test_pluginmanager.py::test_register_instance_attribute_function_is_not_bound[spec-is-class]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 17 passed in 0.14s\n",
+  "ref_tail": ".................................................................        [100%]\n65 passed in 0.16s\n"
+ },
+ "pluggy-c1c39fe": {
+  "task": "pluggy-c1c39fe",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": " = <test_pluginmanager.test_register_ignores_cached_property.<locals>.ClassWithCachedProperty object at 0x7cd02edcdd60>.cached_was_executed\n\n.oracle_tests/testing/test_pluginmanager.py:159: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/testing/test_pluginmanager.py::test_register_ignores_cached_property[spec-is-class]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.12s\n",
+  "ref_tail": ".....................................................                    [100%]\n53 passed in 0.15s\n"
+ },
+ "packaging-ba0188d": {
+  "task": "packaging-ba0188d",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "= <SpecifierSet('>1')>\nright      = '>1'\nself       = <tests.test_specifiers.TestSpecifierSet object at 0x71b21d2d5b80>\nspec       = <SpecifierSet('>2')>\n\n.oracle_tests/tests/test_specifiers.py:2401: AttributeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_specifiers.py::TestSpecifierSet::test_is_subset[>2->1-True]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1406 passed in 1.87s\n",
+  "ref_tail": "....................................................................... [ 85%]\n........................................................................ [ 88%]\n........................................................................ [ 92%]\n........................................................................ [ 95%]\n........................................................................ [ 99%]\n...............                                                          [100%]\n2031 passed in 3.15s\n"
+ },
+ "pyjwt-793a302": {
+  "task": "pyjwt-793a302",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "d[\"exp\"])\n                  ^^^^^^^^^^^^^^^^^^^\nE           TypeError: int() argument must be a string, a bytes-like object or a real number, not 'list'\n\njwt/api_jwt.py:506: TypeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_api_jwt.py::TestJWT::test_decode_raises_clean_error_if_claim_is_non_numeric_type[value0-exp]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 22 passed in 0.12s\n",
+  "ref_tail": "........................................................................ [ 75%]\n........................                                                 [100%]\n96 passed in 0.15s\n"
+ },
+ "pyjwt-5b86227": {
+  "task": "pyjwt-5b86227",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: ECAlgorithm.__init__() takes 2 positional arguments but 3 were given\n\n.oracle_tests/tests/test_algorithms.py:1175: TypeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_rejects_wrong_curve_for_es256\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 85 passed in 1.24s\n",
+  "ref_tail": "........................................................................ [ 41%]\n.................................................................s...... [ 82%]\n..............................                                           [100%]\n=========================== short test summary info ============================\nSKIPPED [1] .oracle_tests/tests/test_api_jws.py:472: Requires cryptography library not installed\n173 passed, 1 skipped in 1.26s\n"
+ },
+ "pyjwt-bd9700c": {
+  "task": "pyjwt-bd9700c",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "nverified_header(msg)\n>       assert header[\"alg\"] == \"HS384\"\nE       AssertionError: assert 'HS256' == 'HS384'\nE         \nE         - HS384\nE         + HS256\n\n.oracle_tests/tests/test_api_jws.py:279: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_api_jws.py::TestJWS::test_encode_with_jwk_uses_key_algorithm\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 21 passed in 0.18s\n",
+  "ref_tail": "........................................s............................... [ 43%]\n........................................................................ [ 87%]\n....................                                                     [100%]\n=========================== short test summary info ============================\nSKIPPED [1] .oracle_tests/tests/test_api_jws.py:538: Requires cryptography library not installed\n163 passed, 1 skipped in 0.56s\n"
+ },
+ "pyjwt-412cb67": {
+  "task": "pyjwt-412cb67",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "assert http_error.closed\nE           AssertionError: assert False\nE            +  where False = <HTTPError 401: 'Unauthorized'>.closed\n\n.oracle_tests/tests/test_jwks_client.py:388: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_jwks_client.py::TestPyJWKClient::test_http_error_is_closed_on_connection_failure\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 20 passed in 4.13s\n",
+  "ref_tail": ".....................                                                    [100%]\n21 passed in 4.12s\n"
+ },
+ "pyjwt-95791b1": {
+  "task": "pyjwt-95791b1",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "6)\n    \n>       with pytest.raises(InvalidKeyError, match=\"must not be empty\"):\nE       Failed: DID NOT RAISE <class 'jwt.exceptions.InvalidKeyError'>\n\n.oracle_tests/tests/test_algorithms.py:131: Failed\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_algorithms.py::TestAlgorithms::test_hmac_prepare_key_rejects_empty_key[0]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 16 passed in 0.30s\n",
+  "ref_tail": "........................................... [ 29%]\n........................................................................ [ 58%]\n........................s............................................... [ 88%]\n.............................                                            [100%]\n=========================== short test summary info ============================\nSKIPPED [1] .oracle_tests/tests/test_api_jws.py:564: Requires cryptography library not installed\n244 passed, 1 skipped in 5.58s\n"
+ },
+ "structlog-2796b22": {
+  "task": "structlog-2796b22",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "r: module 'structlog.dev' has no attribute 'default_monochrome_exception_formatter'. Did you mean: 'default_exception_formatter'?\n\n.oracle_tests/tests/test_dev.py:1183: AttributeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_dev.py::TestConsoleRendererProperties::test_no_color_selects_no_rich_color_system\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 90 passed, 7 skipped in 0.45s\n",
+  "ref_tail": "............................ssss......s................................. [ 72%]\n..s.................s.......                                             [100%]\n93 passed, 7 skipped in 0.40s\n"
+ },
+ "structlog-3763c62": {
+  "task": "structlog-3763c62",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "vent_dict[\"logger\"] = logger.name\n                                   ^^^^^^^^^^^\nE           AttributeError: 'BytesLogger' object has no attribute 'name'\n\nsrc/structlog/stdlib.py:839: AttributeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_stdlib.py::TestAddLoggerName::test_logger_name_none_with_unnamed_bytes_logger\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 33 passed in 0.35s\n",
+  "ref_tail": "kages/_pytest/python.py:187: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-5/test_pickle_not_stdout_stderr_17/file.log' mode='r' encoding='UTF-8'>\n    result = testfunction(**testargs)\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n275 passed, 18 warnings in 0.86s\n"
+ },
+ "structlog-79032b3": {
+  "task": "structlog-79032b3",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "r+' encoding='utf-8'>: <unlocked _thread....test_write_locks_released_on_g0/test.log' mode='w' encoding='UTF-8'>: <unlocked _thread.lock object at 0x7f6a7000dc00>})\n\n.oracle_tests/tests/test_output.py:53: AssertionError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_output.py::test_write_locks_released_on_gc[PrintLogger-w]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.12s\n",
+  "ref_tail": "kages/_pytest/python.py:187: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/pytest-of-root/pytest-7/test_pickle_not_stdout_stderr_17/file.log' mode='r' encoding='UTF-8'>\n    result = testfunction(**testargs)\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n124 passed, 18 warnings in 0.30s\n"
+ },
+ "structlog-ecaa15a": {
+  "task": "structlog-ecaa15a",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "onal_ignores=[\"ignored\"], stacklevel=1, _getframe=lambda: f3\n        )\nE       TypeError: _find_first_app_frame_and_name() got an unexpected keyword argument 'stacklevel'\n\n.oracle_tests/tests/test_frames.py:57: TypeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_frames.py::TestFindFirstAppFrameAndName::test_stacklevel\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.05s\n",
+  "ref_tail": "..............                                                           [100%]\n14 passed in 0.04s\n"
+ },
+ "tenacity-389aab8": {
+  "task": "tenacity-389aab8",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "args: typing.Any, **kwargs: typing.Any) -> typing.Any:\n>       return call(*args, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: 'NoneType' object is not callable\n\ntenacity/_utils.py:130: TypeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_asyncio.py::TestAsyncio::test_wait_falsy_values_mean_no_wait\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 0.32s\n",
+  "ref_tail": "................................................................................................................................. [ 76%]\n.......................................                                  [100%]\n168 passed, 15 subtests passed in 2.59s\n"
+ },
+ "tenacity-949dcfa": {
+  "task": "tenacity-949dcfa",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "coroutine_function\")\n                        ^^^^^^^^^^^\n            and tornado.gen.is_coroutine_function(f)\n        ):\nE       AttributeError: 'NoneType' object has no attribute 'gen'\n\ntenacity/__init__.py:790: AttributeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_tornado.py::TestTornado::test_tornado_set_to_none\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed in 0.21s\n",
+  "ref_tail": ".....                                                                    [100%]\n5 passed in 0.15s\n"
+ },
+ "tenacity-a099996": {
+  "task": "tenacity-a099996",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.oracle_tests/tests/test_after.py:9: in <module>\n    from tenacity._utils import override\nE   ImportError: cannot import name 'override' from 'tenacity._utils' (/root/canary/venvs/.preflight-tenacity-a099996/repo/tenacity/_utils.py)\n=========================== short test summary info ============================\nERROR .oracle_tests/tests/test_after.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.06s\n",
+  "ref_tail": "............................................................ [ 43%]\n........................................................................ [ 95%]\n......                                                                   [100%]\n138 passed, 12 subtests passed in 2.71s\n"
+ },
+ "tenacity-40fad18": {
+  "task": "tenacity-40fad18",
+  "status": "VALID",
+  "null_run_failed_as_expected": true,
+  "ref_run_passed": true,
+  "patch_applied": true,
+  "untracked_at_start": [],
+  "problems": [],
+  "null_tail": "ument 'message' or 'match'\"\n            )\nE           TypeError: retry_if_exception_message() missing 1 required argument 'message' or 'match'\n\ntenacity/retry.py:232: TypeError\n=========================== short test summary info ============================\nFAILED .oracle_tests/tests/test_tenacity.py::TestRetryConditions::test_retry_if_exception_message_empty_message\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 56 passed, 12 subtests passed in 0.98s\n",
+  "ref_tail": "............................................................ [ 45%]\n........................................................................ [100%]\n132 passed, 12 subtests passed in 2.47s\n"
+ }
+}

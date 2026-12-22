@@ -80,3 +80,11 @@ humanize-c2c410c; seed 300; C2 and NONE), the projected list cost for pilot + 67
 runs is ≤ $30. This decision uses pilot cost only and is recorded in
 `results/pilot/PILOT-REPORT.md` before any main run. The $30 cap is enforced by
 the runner (`--budget 30`, reserving a per-run estimate before dispatch).
+
+## A6. Post-pilot decision (before any main data): launch both arms
+
+Pilot (6 runs, `results/pilot/PILOT-REPORT.md`): 6/6 completed naturally, 0
+scorer disagreements, total list cost $0.022815 (mean $0.0038025/run), batch
+86.8 s at 2 workers. Projection for 672 main runs: $2.56 (total $2.58) and
+~0.82 h at 6 workers, well within the $30 hard cap. Per A5 the NONE arm is
+therefore launched together with the primary C2 arm. No other design change.

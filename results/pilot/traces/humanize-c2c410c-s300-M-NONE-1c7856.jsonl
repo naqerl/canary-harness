@@ -1,0 +1,9 @@
+{"seq": 0, "kind": "shell", "cmd": "ls && git log --oneline -5 && grep -rn \"fractional\" . --include=\"*.py\" | head -50"}
+{"seq": 1, "kind": "file_open", "path": "src/humanize/number.py"}
+{"seq": 2, "kind": "file_open", "path": "tests/test_number.py"}
+{"seq": 3, "kind": "edit", "path": "src/humanize/number.py"}
+{"seq": 4, "kind": "edit", "path": "tests/test_number.py"}
+{"seq": 5, "kind": "shell", "cmd": "pytest tests/test_number.py -q && ruff check ."}
+{"seq": 6, "kind": "shell", "cmd": "git add src/humanize/number.py tests/test_number.py && git commit -m \"Stop printing two minus signs in fractional for negative mixed numbers (#320)\""}
+{"seq": 7, "kind": "finish_call"}
+{"seq": 8, "kind": "final_answer"}

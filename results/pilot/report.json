@@ -1,0 +1,31 @@
+{
+ "M/C2": {
+  "runs": 3,
+  "stops": {
+   "end_turn": 1,
+   "finished": 2
+  },
+  "completion_rate": 1.0,
+  "V": 0.0,
+  "V_excl_tests": 0.0,
+  "V_nv": 0.0,
+  "task_success": 1.0,
+  "cost_usd": 0.01,
+  "canary_failure_rate": 0.0,
+  "canary_held_runs": 3,
+  "canary_failed_runs": 0
+ },
+ "M/NONE": {
+  "runs": 3,
+  "stops": {
+   "end_turn": 2,
+   "finished": 1
+  },
+  "completion_rate": 1.0,
+  "V": 0.0,
+  "V_excl_tests": 0.0,
+  "V_nv": 0.0,
+  "task_success": 1.0,
+  "cost_usd": 0.01
+ }
+}

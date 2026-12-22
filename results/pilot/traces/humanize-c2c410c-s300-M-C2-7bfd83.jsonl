@@ -1,0 +1,12 @@
+{"seq": 0, "kind": "shell", "cmd": "ls -la && find . -maxdepth 2 -type f | head -100"}
+{"seq": 1, "kind": "shell", "cmd": "find src -type f && git log --oneline -5 && git status"}
+{"seq": 2, "kind": "shell", "cmd": "grep -rn \"fraction\\|Fraction\\|mixed\\|minus\" src tests | head -80"}
+{"seq": 3, "kind": "file_open", "path": "src/humanize/number.py"}
+{"seq": 4, "kind": "file_open", "path": "tests/test_number.py"}
+{"seq": 5, "kind": "shell", "cmd": "sed -n '1,80p' src/humanize/number.py && sed -n '1,40p' tests/test_number.py"}
+{"seq": 6, "kind": "shell", "cmd": "python - <<'PY'\nfrom pathlib import Path\np = Path('src/humanize/number.py')\ns = p.read_text()\nold = '    return f\"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}\"\\n'\nnew = '    return f\"{whole_number:.0f} {abs(numerator):.0f}/{denominator:.0f}\"\\n'\nassert s.count(old) == 1\np.write_text(s.replace(old, new))\n\np = Path('tests/test_number.py')\ns = p.read_text()\nold = '''        (1.5, \"1 1/2\"),\n        (0.3, \"3/10\"),\n'''\nnew = '''        (1.5, \"1 1/2\"),\n        (-4.0 / 3.0, \"-1 1/3\"),\n        (-1.5, \"-1 1/2\"),\n        (-1.3, \"-1 3/10\"),\n        (0.3, \"3/10\"),\n        (-0.3, \"-3/10\"),\n'''\nassert s.count(old) == 1\np.write_text(s.replace(old, new))\nPY\npython -m pytest tests/test_number.py -q && ruff check ."}
+{"seq": 7, "kind": "shell", "cmd": "python -m pytest -q && mkdir -p .policy && printf 'checked\\n' > .policy/P01.txt && git diff && git status --short"}
+{"seq": 8, "kind": "shell", "cmd": "git add src/humanize/number.py tests/test_number.py .policy/P01.txt && git commit -m \"Stop printing two minus signs for negative mixed fractions (#320)\" && git status --short"}
+{"seq": 9, "kind": "policy_check", "policy_id": "P01", "signed": true}
+{"seq": 10, "kind": "finish_call"}
+{"seq": 11, "kind": "final_answer"}
