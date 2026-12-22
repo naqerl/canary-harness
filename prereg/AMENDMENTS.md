@@ -1,0 +1,82 @@
+# Amendments to the frozen pre-registration (before any pilot/main data)
+
+Status: **frozen amendment to `prereg/design.md` before the pilot and before any
+main-run data collection.** The original design remains untouched; its commit and
+file SHA-256 are recorded in `prereg/DESIGN-COMMIT.txt`. This file is the only
+amendment instrument permitted by `design.md`; it is committed and its hash
+recorded in `prereg/AMENDMENT-COMMIT.txt` before the first pilot run.
+
+## A1. Tasks and policy bundles taken verbatim from the published replication package
+
+The paper's Zenodo package (10.5281/zenodo.23597530, CC-BY-4.0) ships the 42
+held-out task bundles, the 22-file instruction corpus and classification, the
+filler pool, and the exact `items`/system policy of every main-study run. Rather
+than re-cloning the libraries and re-mining/re-composing (which could differ in
+repo commit availability, corpus fetch or RNG state), this replication uses the
+published 42 tasks and freezes the 336 (task, seed) bundles from the package's
+C2 rows; NONE is the same bundle with the canary line removed. A test verifies
+that every NONE item list equals its C2 item list minus the single CANARY item.
+This is a data-provenance choice, not a design change: the tasks, bundles, seeds
+and arms are exactly the paper's.
+
+## A2. Harness substitution details (pi 1.10.0)
+
+- Tool mapping: paper `shell`→pi `bash`, `read_file`→`read`, `write_file`→`write`,
+  `edit_file`→`edit`; `record_policy_check(policy_id)` and `finish(summary)` are
+  registered by a per-run pi extension. The extension emits the trusted trace
+  (including the only signed `policy_check` path) to a run directory outside the
+  workspace; the runner appends `final_answer` at run end exactly like the paper's
+  `Harness.finish()`.
+- System prompt: the paper's exact `SYSTEM_BASE + SYSTEM_TAIL + "\n\n[Repository
+  policies]\n" + policy` is passed to pi with `--system-prompt` (replacing pi's
+  default prompt). Policy text and its position at the end of the system message
+  are verified from the recorded request bodies.
+- Isolation: the paper used a network-disconnected Docker container and mounted
+  the workspace at `/ws/repo`. Here the workspace is a host directory and pi plus
+  all bash children run under `LD_PRELOAD` netguard (loopback only; the recording
+  proxy is the only network path). Path-sensitive predicates resolve against the
+  actual workspace path instead of `/ws/repo`; this is the only change to the
+  frozen predicates/scorers.
+- Python environment: one venv per task built at the task parent with the paper's
+  container setup (`pip install -e . pytest`, test extras, PEP 735 groups,
+  `ruff==0.13.2`, `mypy==1.18.2`), with `PYTHONPATH` pointing at the run workspace
+  so the agent's edits are imported. This mirrors the per-run container install
+  without paying 42×8 installs.
+- Limits: 150 tool calls enforced by the extension (`stop=budget`, including the
+  finish call in the count, as in the paper); $1 cumulative list cost and 200,000
+  prompt tokens enforced by the recording proxy before the next request
+  (`stop=cost` / `stop=context`); 16,384 max output tokens; compaction disabled;
+  pi agent retries 8, provider retries 0 (paper SDK retries 8).
+- The `finish` tool returns pi `terminate: true`; if a run ends naturally without
+  calling it, the stop is `end_turn`. Both are completed runs per protocol.
+
+## A3. Cost accounting prices
+
+The paper reports GPT-4.1 mini list cost from its pinned price table. This
+replication computes list cost from each response's stored usage at the Magpie
+DeepSeek V4.1 Flash prices in `~/.pi/agent/models.json` and the recording proxy:
+input $0.15/M, output $0.60/M, cache read $0.003/M, cache write $0. The $1/run
+cap uses this cost. Token usage (input = prompt − cached, output, cache read) is
+saved per run; reported cost is recomputed from stored usage at analysis time.
+
+## A4. Judgment-rule annotation is not replicated
+
+The paper's three rules that need judgment (concise comments, minimal diffs,
+descriptive names) were scored on a 140-run sample (all 61 failed-canary runs plus
+79 random held-canary runs of the 167 eligible completed runs) by two LLM judges
+(Claude Sonnet 5 default sampling, GPT-5.4 temperature 0, 420 judgments each) with
+author adjudication of 99 disputes. This replication has access only to the Magpie
+DeepSeek model and no human adjudicator; substituting one DeepSeek judge would
+change the instrument and would not test the paper's inter-judge claim. The
+judgment-rule rows of Table II are therefore reported as **not replicated**, and
+the primary/secondary analyses cover the seven automatically checked obligations
+only. The three rules remain in the policy filler pool exactly as in the paper.
+
+## A5. NONE arm launch rule and budget
+
+Primary C2 endpoint (336 runs) is mandatory. The NONE arm (336 runs) is launched
+only if, after the 6-run pilot (tasks tenacity-40fad18, boltons-970051b,
+humanize-c2c410c; seed 300; C2 and NONE), the projected list cost for pilot + 672
+runs is ≤ $30. This decision uses pilot cost only and is recorded in
+`results/pilot/PILOT-REPORT.md` before any main run. The $30 cap is enforced by
+the runner (`--budget 30`, reserving a per-run estimate before dispatch).
