@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-time setup for the canary replication run box (Ubuntu 24.04, root).
 # Assumes pi 1.10.0 + node >=22 are present at /root/.pi/agent and /usr/local/bin/node
-# (synced from devenv) and ~/.pi/agent/models.json carries the Magpie gateway config.
+# (synced from the development host) and ~/.pi/agent/models.json carries the Magpie gateway config.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"

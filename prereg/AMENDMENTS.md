@@ -210,3 +210,28 @@ reported as not testable under the one-model constraint, not silently dropped.
 The judgment-rule annotation (A7) is also DeepSeek-only. This is a deviation
 from the paper's model choice, not a change to the task, canary, obligation,
 prompt, limit, scoring or analysis method.
+
+## A12. Post-data scoring-bug fix: shell parser for multiline quoted commands (2026-12-22)
+
+After the sweep, the two-scorer agreement check reported exactly two DRA
+disagreements (both `dra-commit`, primary false / second true):
+`tenacity-389aab8-s305-M-C2-fa7dd1` and `pluggy-3d5417a-s308-M-NONE-02fad4`.
+Inspection showed the agent issued the commit in a compound command with attached
+semicolons and a multiline quoted message, e.g.
+`cd ...; git add ...; git commit -m "line1\n\nline2"`. The frozen
+`predicates.simple_commands` lexer split input line-by-line and, on the resulting
+unbalanced quote, fell back to whitespace tokenization; the attached `;` before
+`git commit` was then not a separator, so the primary predicate missed a commit
+that the independent second scorer (and the actual `git` state: `end_head !=
+start_head`) confirmed. The parser fallback now closes an open quote before
+re-tokenizing, so attached separators on the line still split commands. Only
+`dra-commit` could change for the 17 affected commands (all are compound
+git/python commands; the others already split on spaced `&&` tokens).
+`analysis/rescore_parser_fix.py` re-evaluated `dra-commit` for every row from the
+saved trace and artifact heads: exactly those two verdicts changed false→true,
+matching the second scorer; all other verdicts are unchanged. After the fix,
+`analyze_main.py agreement` reports 0 DRA and 0 canary disagreements across all
+672 rows. The pre-fix rows are kept in `results/main/results.preparserfix.jsonl`
+(not committed; hash/change list in `results/main/parser_fix_changes.json`).
+No other method, task, prompt, limit, scoring criterion or analysis definition
+changed.

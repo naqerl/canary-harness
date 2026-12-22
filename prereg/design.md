@@ -151,7 +151,7 @@ no optional stopping, no re-running censored runs.
 ## 7. Budget and execution environment
 
 Owner hard cap: **$30 total API spend** across pilot and sweeps. All compute runs on
-a fresh leased Hetzner box (zs-lease pattern), never on devenv; the sweep runs in
+a fresh leased Linux box, never on the development host; the sweep runs in
 tmux with a keepalive cron; results are synced back and pushed to the public repo
 (summaries, traces, artifacts, analysis; large archives zstd-compressed). No prod
 systems, cyberpass, staging, Kindle or ntfy are touched.
