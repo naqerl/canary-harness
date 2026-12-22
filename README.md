@@ -20,6 +20,10 @@ independent pi 1.10.0 DeepSeek judge passes and a DeepSeek adjudication pass
 substitute for the paper's Claude Sonnet 5 + GPT-5.4 judges and human adjudicator
 (AMENDMENTS A4/A7). Every model call in this repository uses
 `magpie/auto/deepseek-v4.1-flash` via pi 1.10.0 — no other model or provider.
+The paper's M (gpt-4.1-mini), G (gpt-4.1) and H (claude-haiku) model roles are
+all substituted by this single DeepSeek model; the primary endpoint runs the M
+role and a separate G cross-model arm is not run because it would be identical
+to M (AMENDMENTS A7/A11).
 
 **Status:** see `results/pilot/PILOT-REPORT.md` and `results/main/` for the current
 pilot/sweep status. Design frozen before data in `prereg/design.md` +
