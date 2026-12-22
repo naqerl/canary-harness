@@ -88,3 +88,32 @@ scorer disagreements, total list cost $0.022815 (mean $0.0038025/run), batch
 86.8 s at 2 workers. Projection for 672 main runs: $2.56 (total $2.58) and
 ~0.82 h at 6 workers, well within the $30 hard cap. Per A5 the NONE arm is
 therefore launched together with the primary C2 arm. No other design change.
+
+## A7. Owner rule (2026-12-22, before any main data): DeepSeek-only models everywhere; judgment annotation run with DeepSeek
+
+Owner rule: use ONLY DeepSeek models — no other model anywhere in this reproduction.
+Every model call (agent runs, pilot/sweep, control arms, any judge/grader or
+LLM-assisted step, any comparison arm) must be pi 1.10.0 with
+`magpie/auto/deepseek-v4.1-flash` (thinking high), the pinned model of the
+rule-persistence replication. No GPT/Claude/Gemini/Qwen/other provider or routed
+model may be used. No non-DeepSeek run has been made at the time of this
+amendment; the pilot (6 runs) and the discarded partial runs from the two
+prematurely deleted boxes all used only `magpie/auto/deepseek-v4.1-flash`.
+
+This supersedes A4: the paper's judgment-rule annotation step IS kept, but both
+LLM judge roles and the adjudication step are run with DeepSeek only. Concretely,
+on the paper's frozen sample (all failed-canary completed C2 runs plus a random
+sample of held-canary completed runs to 140 items, same eligibility and blinding
+rules: task description + final diff with `.policy/` and pre-existing untracked
+files removed, no policy/trace/canary status/run id), two independent pi 1.10.0
+DeepSeek judge passes label each of the three judgment rules
+(concise comments, minimal diffs, descriptive names) as complied/violated/not
+applicable using the paper's criteria; a third DeepSeek pass adjudicates the
+disagreements (no human author available). Agreement between the two DeepSeek
+passes and the adjudicated rates by canary status are reported as exploratory,
+with the deviation from the paper's Claude Sonnet 5 + GPT-5.4 judges and human
+adjudication stated explicitly. The 140-item sample, 3-rule criteria, blinding
+and reporting format are otherwise the paper's.
+
+This amendment changes the model substitution only, not the method steps; it is
+recorded before the first main-sweep run.
