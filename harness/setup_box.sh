@@ -45,4 +45,5 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         print(f"{bad} task venvs failed", flush=True)
         sys.exit(1)
 PY
+bash harness/network_guard.sh
 echo "setup done"
